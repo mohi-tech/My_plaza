@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#060A13" />
+  <title>My Plaza — Ayat</title>
+
+  <!-- Crisp Fintech Typography: Inter + Native Amharic Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          keyframes: {
+            slideUp: {
+              '0%': { transform: 'translateY(100%)', opacity: '0.5' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(4px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            toastIn: {
+              '0%': { transform: 'translate(-50%, -18px)', opacity: '0' },
+              '100%': { transform: 'translate(-50%, 0)', opacity: '1' },
+            }
+          },
+          animation: {
+            slideUp: 'slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            fadeIn: 'fadeIn 0.22s ease-out forwards',
+            toastIn: 'toastIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#03060C] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Centered Luxury Mobile App Container -->
+  <div id="app-shell" class="relative mx-auto min-h-screen w-full max-w-md bg-[#060A13] sm:border-x sm:border-white/[0.08] sm:shadow-2xl sm:shadow-black flex flex-col">
+
+    <!-- Subtle Ambient Top Glow -->
+    <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-md h-56 bg-gradient-to-b from-cyan-500/[0.07] via-emerald-500/[0.03] to-transparent z-0"></div>
+
+    <!-- Floating Non-Blocking Toast Host -->
+    <div id="toast-container" class="fixed top-3.5 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-[400px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Sticky Luxury Top Bar + Dual Role Switcher -->
+    <header class="sticky top-0 z-40 bg-[#060A13]/90 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3 pb-3 space-y-2.5">
+      <!-- Row 1: Building Monogram & Calendar / Language Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Monogram Emblem -->
+          <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 via-[#0B1120] to-emerald-500/20 border border-white/[0.12] shadow-lg shadow-cyan-950/40">
+            <svg class="h-5 w-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+              <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+              <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+              <path d="M10 6h4" />
+              <path d="M10 10h4" />
+              <path d="M10 14h4" />
+              <path d="M10 18h4" />
+            </svg>
+            <!-- Glowing Green LIVE Dot -->
+            <span class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 ring-2 ring-[#060A13]"></span>
+            </span>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-title" class="text-[15px] font-extrabold tracking-tight text-white truncate">My Plaza</h1>
+              <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-emerald-400 border border-emerald-500/25">LIVE</span>
+            </div>
+            <p id="header-subtitle" class="text-[11px] font-medium text-slate-400 truncate">Ayat, Addis Ababa • G+10</p>
+          </div>
+        </div>
+
+        <!-- Compact Calendar & Language Pills -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="toggleCalendar()"
+            class="flex items-center gap-1 rounded-xl bg-[#0B1120] hover:bg-slate-800/90 active:scale-95 transition border border-white/[0.08] px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300"
+            aria-label="Toggle Ethiopian or Gregorian Calendar"
+          >
+            <svg class="h-3.5 w-3.5 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <line x1="16" x2="16" y1="2" y2="6" />
+              <line x1="8" x2="8" y1="2" y2="6" />
+              <line x1="3" x2="21" y1="10" y2="10" />
+            </svg>
+            <span id="cal-label">ህዳር 2019</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleLanguage()"
+            class="flex items-center justify-center rounded-xl bg-[#0B1120] hover:bg-slate-800/90 active:scale-95 transition border border-white/[0.08] px-2.5 py-1.5 text-[11px] font-bold text-slate-200 min-w-[38px]"
+            aria-label="Switch Language"
+          >
+            <span id="lang-label">አማ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Prominent Segmented Dual-Portal Role Switcher -->
+      <div class="grid grid-cols-2 gap-1 rounded-2xl bg-[#0B1120] p-1 border border-white/[0.08] shadow-inner">
+        <button
+          id="role-btn-owner"
+          type="button"
+          onclick="switchRole('owner')"
+          class="relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all duration-200 active:scale-[0.98]"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span id="role-label-owner" class="truncate">Owner / Manager</span>
+          <span id="role-owner-dot" class="hidden h-2 w-2 rounded-full bg-rose-500"></span>
+        </button>
+
+        <button
+          id="role-btn-tenant"
+          type="button"
+          onclick="switchRole('tenant')"
+          class="relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all duration-200 active:scale-[0.98]"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="role-label-tenant" class="truncate">Tenant / Client</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area (generous bottom padding so nothing clips behind bottom nav) -->
+    <main id="main-content" class="relative z-10 flex-1 px-4 pt-4 pb-28 space-y-4">
+      <!-- Dynamic portal views render here -->
+    </main>
+
+    <!-- Fixed Native-Style Bottom Navigation Dock (Adapts to 4 tabs for Owner, 3 tabs for Tenant) -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-md bg-[#060A13]/95 backdrop-blur-2xl border-t border-white/[0.08] px-2 pt-2 pb-3.5 sm:pb-2.5">
+      <!-- Nav buttons injected dynamically based on active role -->
+    </nav>
+
+    <!-- Universal Modal / Bottom Sheet Host -->
+    <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4" onclick="handleBackdropClick(event)">
+      <div id="modal-content" class="w-full max-w-md bg-[#0B1120] border-t sm:border border-white/[0.12] rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto shadow-2xl animate-slideUp">
+        <!-- Modal body injects here -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       MY PLAZA — AYAT (DUAL-PORTAL REAL-TIME CONTROL SYSTEM)
+       Powered by MOHET Digital Solutions
+       Shared real-time client state links the Owner/Manager Portal and
+       Tenant/Client Portal instantaneously with bilingual EN/አማ localization
+       and native Ethiopian/Gregorian calendar switching.
+    ========================================================================= */
+
+    // Bilingual Localization Dictionary (English & Natural Addis Business Amharic)
+    const I18N = {
+      en: {
+        appTitle: 'My Plaza',
+        appSubtitle: 'Ayat, Addis Ababa • G+10',
+        roleOwner: 'Owner / Manager',
+        roleTenant: 'Tenant / Client',
+        // Owner Nav
+        navOverview: 'Overview',
+        navUnits: 'Units',
+        navReceipts: 'Receipts',
+        navRepairs: 'Repairs',
+        // Tenant Nav
+        navMyUnit: 'My Home / Shop',
+        navPayReceipts: 'Pay & Receipts',
+        navSupport: 'Support',
+        // Owner Overview
+        executiveLabel: 'Executive Control • Live Ledger',
+        collectedMonth: 'Collected This Month',
+        ofTotal: 'of',
+        unitsVerified: 'units verified paid',
+        overdueBalance: 'Overdue Balance',
+        unitsLate: 'units late',
+        pendingApprovals: 'Pending Approvals',
+        tapToReview: 'slips to review',
+        allVerified: 'All caught up',
+        repairExpenses: 'Repair Expenses',
+        openFaults: 'open faults',
+        dualZoneTitle: 'Dual-Zone Collection Breakdown',
+        commercialZone: 'Commercial Shops (G–3)',
+        apartmentZone: 'Apartments (4–10)',
+        taxSnapshotTitle: 'Tax & Compliance Snapshot',
+        vatCollected: '15% Commercial VAT',
+        whtFlagged: '3% WHT Flagged',
+        cashRuleBadge: '>50k ETB Cash-Rule Protected',
+        exportCsv: 'Export Accountant Pack (CSV)',
+        smartAlertsTitle: 'Smart Alerts & Quick Actions',
+        pendingSlipsBanner: 'Pending Payment Slips',
+        pendingSlipsSub: 'CBE & Telebirr proofs waiting for 1-tap approval',
+        reviewBtn: 'Review',
+        sendReminder: 'Send Telegram Reminder',
+        remindedText: 'Reminder Sent via Telegram',
+        leaseWarningTag: 'Lease Expiry Warning',
+        leaseWarningTitle: 'Lotu Beauty & Spa — Expires in 45 days',
+        leaseWarningSub: '1st Floor • Unit 102 • Review renewal & rent escalation',
+        // Owner Units
+        searchPlaceholder: 'Search shop, resident, unit, or floor...',
+        fAll: 'All',
+        fComm: 'Commercial (G–3)',
+        fApt: 'Apartments (4–10)',
+        fPaid: 'Paid',
+        fPending: 'Pending',
+        fOverdue: 'Overdue',
+        // Statuses
+        stPaid: 'Paid • Verified',
+        stPaidShort: 'Paid',
+        stPending: 'Pending Verification',
+        stPendingShort: 'Pending',
+        stOverdue: 'Overdue',
+        stFlagged: 'Issue Flagged',
+        // Owner Receipts
+        receiptQueueTitle: 'Finance Approval Queue',
+        receiptQueueSub: 'Live slips from Telegram & Tenant Portal',
+        bank50kVerified: '>50k Bank Transfer Verified ✓',
+        bankVerified: 'Bank Transfer Verified ✓',
+        approveIssue: 'Approve & Issue Receipt',
+        flagIssue: 'Flag Issue',
+        viewSlip: 'Slip',
+        verifiedArchiveTitle: 'Verified Receipts Archive',
+        noPendingTitle: 'Approval Queue Clear!',
+        noPendingSub: 'All incoming CBE & Telebirr transfers have been verified and issued official digital receipts.',
+        // Owner Repairs
+        repairsTitle: 'Anti-Leakage Maintenance',
+        repairsSub: 'After-repair photo required to close tickets',
+        reportFaultBtn: '+ Log Fault',
+        assignTechBtn: 'Assign Tech',
+        markFixedBtn: 'Mark Fixed & Close',
+        whtRepairBadge: '3% WHT Required (>10k ETB)',
+        // Tenant Portal
+        viewingAs: 'Viewing Portal As',
+        totalDueMonth: 'Current Month Statement',
+        baseRent: 'Base Monthly Rent',
+        vat15: 'Commercial VAT (15%)',
+        sharedUtility: 'Shared Water & Generator',
+        totalBalance: 'Total Due',
+        submitPaymentCta: 'Submit Payment Slip',
+        viewReceiptCta: 'View Verified Receipt',
+        noticesTitle: 'Building Notices',
+        quickActionsTitle: 'Quick Actions',
+        qaPay: 'Pay via CBE / Telebirr',
+        qaFault: 'Report a Fault',
+        qaReceipt: 'Tax / Rent Receipt',
+        qaLease: 'View Lease Contract',
+        // Tenant Pay Tab
+        submitSlipTitle: 'Submit Transfer Slip',
+        submitSlipSub: 'Instant 1-tap verification by My Plaza Finance',
+        selectChannel: 'Select Payment Channel',
+        officialAcct: 'My Plaza Official Account',
+        copyBtn: 'Copy',
+        txRefLabel: 'Transaction Reference Number',
+        autoFillBtn: 'Auto-Fill Demo Ref',
+        attachShotBtn: 'Attach Transfer Screenshot',
+        shotAttached: 'Transfer Screenshot Attached ✓',
+        submitVerifyBtn: 'Submit for Instant Verification',
+        receiptVaultTitle: 'Permanent Verified Receipt Vault',
+        receiptVaultSub: 'Official archive ready for your personal or business accountant',
+        // Tenant Support Tab
+        reportIssueTitle: 'Report a Building Issue',
+        reportIssueSub: 'Goes directly to My Plaza management with live tracking',
+        selectCategory: 'Issue Category',
+        descLabel: 'Short Description',
+        descPlaceholder: 'e.g., Sink pipe dripping under counter...',
+        attachFaultPhoto: 'Attach Photo of Issue',
+        faultPhotoAttached: 'Issue Photo Attached ✓',
+        sendManagementBtn: 'Send Directly to Management',
+        myRequestsTitle: 'My Requests — Live Tracker',
+        stepReported: 'Reported',
+        stepAssigned: 'Assigned',
+        stepFixed: 'Fixed & Verified',
+        // Misc
+        poweredBy: 'Powered by MOHET Digital Solutions',
+        resetDemo: 'Reset Demo',
+        etb: 'ETB',
+        daysLate: 'days late'
+      },
+      am: {
+        appTitle: 'ማይ ፕላዛ',
+        appSubtitle: 'አያት፣ አዲስ አበባ • G+10',
+        roleOwner: 'ባለቤት / አስተዳዳሪ',
+        roleTenant: 'ተከራይ / ደንበኛ',
+        // Owner Nav
+        navOverview: 'ማጠቃለያ',
+        navUnits: 'ቤቶች',
+        navReceipts: 'ደረሰኞች',
+        navRepairs: 'ጥገና',
+        // Tenant Nav
+        navMyUnit: 'የእኔ ቤት/ሱቅ',
+        navPayReceipts: 'ክፍያ እና ሪሲት',
+        navSupport: 'ጥገና/እገዛ',
+        // Owner Overview
+        executiveLabel: 'የባለቤቱ ቀጥታ የስልክ ቁጥጥር',
+        collectedMonth: 'የዚህ ወር የተሰበሰበ ገቢ',
+        ofTotal: 'ከጠቅላላው',
+        unitsVerified: 'ቤቶች ከፍለዋል',
+        overdueBalance: 'ያልተከፈለ ቀሪ',
+        unitsLate: 'ቤቶች ዘግይተዋል',
+        pendingApprovals: 'ማረጋገጫ የሚጠብቁ',
+        tapToReview: 'ደረሰኞች አሉ',
+        allVerified: 'ሁሉም ጸድቋል',
+        repairExpenses: 'የጥገና ወጪ',
+        openFaults: 'ያልተዘጉ ብልሽቶች',
+        dualZoneTitle: 'የንግድ ቤቶች እና አፓርታማ ገቢ ንጽጽር',
+        commercialZone: 'ንግድ ቤቶች (G–3)',
+        apartmentZone: 'አፓርታማዎች (4–10)',
+        taxSnapshotTitle: 'የታክስ እና ህጋዊ ቁጥጥር',
+        vatCollected: 'የተሰበሰበ 15% ቫት (VAT)',
+        whtFlagged: '3% ዊዝሆልዲንግ (WHT)',
+        cashRuleBadge: 'ከ50ሺ ብር በላይ በባንክ የተጠበቀ ✓',
+        exportCsv: 'ለአካውንታንት አውርድ (CSV)',
+        smartAlertsTitle: 'አስፈላጊ ማስታወሻዎች',
+        pendingSlipsBanner: 'ማረጋገጫ የሚጠብቁ ደረሰኞች',
+        pendingSlipsSub: 'በቴሌግራም እና በፖርታል የመጡ የባንክ ደረሰኞች',
+        reviewBtn: 'ይመልከቱ',
+        sendReminder: 'በቴሌግራም አስታውስ',
+        remindedText: 'ማስታወሻ በቴሌግራም ተልኳል',
+        leaseWarningTag: 'የኮንትራት ማብቂያ ማስጠንቀቂያ',
+        leaseWarningTitle: 'ሎቱ ቢዩቲ እና ስፓ — በ45 ቀን ያልቃል',
+        leaseWarningSub: '1ኛ ፎቅ • ቤት 102 • የእድሳት እና የዋጋ ማስተካከያ ያድርጉ',
+        // Owner Units
+        searchPlaceholder: 'ሱቅ፣ ተከራይ፣ ቤት ቁጥር ወይም ፎቅ ይፈልጉ...',
+        fAll: 'ሁሉም',
+        fComm: 'ንግድ (G–3)',
+        fApt: 'አፓርታማ (4–10)',
+        fPaid: 'የከፈሉ',
+        fPending: 'በመጠባበቅ',
+        fOverdue: 'ያልከፈሉ',
+        // Statuses
+        stPaid: 'ተከፍሏል • ተረጋግጧል',
+        stPaidShort: 'ተከፍሏል',
+        stPending: 'ማረጋገጫ ይጠብቃል',
+        stPendingShort: 'በመጠባበቅ',
+        stOverdue: 'ዘግይቷል',
+        stFlagged: 'ችግር ተገኝቷል',
+        // Owner Receipts
+        receiptQueueTitle: 'የፋይናንስ ደረሰኝ ማረጋገጫ',
+        receiptQueueSub: 'ከቴሌግራም እና ከተከራይ ፖርታል የመጡ',
+        bank50kVerified: 'ከ50ሺ ብር በላይ በባንክ የተረጋገጠ ✓',
+        bankVerified: 'በባንክ የተረጋገጠ ✓',
+        approveIssue: 'አጽድቅ እና ሪሲት ላክ',
+        flagIssue: 'ችግር አለው',
+        viewSlip: 'ደረሰኝ',
+        verifiedArchiveTitle: 'የጸደቁ ደረሰኞች ማህደር',
+        noPendingTitle: 'ሁሉም ደረሰኞች ጸድቀዋል!',
+        noPendingSub: 'ሁሉም የCBE እና ቴሌብር ክፍያዎች ተረጋግጠው ዲጂታል ሪሲት ተልኳል።',
+        // Owner Repairs
+        repairsTitle: 'በፎቶ የተረጋገጠ ጥገና',
+        repairsSub: 'ጥገና ለመዝጋት የተጠገነበት ፎቶ ግዴታ ነው',
+        reportFaultBtn: '+ ብልሽት መዝግብ',
+        assignTechBtn: 'ቴክኒሻን መድብ',
+        markFixedBtn: 'ተጠግኗል ብለው ይዝጉ',
+        whtRepairBadge: '3% WHT ያስፈልጋል (>10ሺ ብር)',
+        // Tenant Portal
+        viewingAs: 'የተከራይ መገለጫ',
+        totalDueMonth: 'የዚህ ወር ክፍያ ዝርዝር',
+        baseRent: 'መደበኛ የወር ኪራይ',
+        vat15: 'የንግድ 15% ቫት (VAT)',
+        sharedUtility: 'የጋራ ውሃ እና ጄኔሬተር',
+        totalBalance: 'ጠቅላላ የሚከፈል',
+        submitPaymentCta: 'የክፍያ ደረሰኝ ይላኩ',
+        viewReceiptCta: 'የተረጋገጠ ሪሲት ይመልከቱ',
+        noticesTitle: 'የህንጻው ማስታወቂያዎች',
+        quickActionsTitle: 'ፈጣን አገልግሎቶች',
+        qaPay: 'በCBE / ቴሌብር ክፈል',
+        qaFault: 'ብልሽት አሳውቅ',
+        qaReceipt: 'የታክስ / ኪራይ ሪሲት',
+        qaLease: 'የኪራይ ውል እይ',
+        // Tenant Pay Tab
+        submitSlipTitle: 'የባንክ ደረሰኝ መላኪያ',
+        submitSlipSub: 'በማይ ፕላዛ ፋይናንስ በፍጥነት ይረጋገጣል',
+        selectChannel: 'የክፍያ መንገድ ይምረጡ',
+        officialAcct: 'የማይ ፕላዛ ህጋዊ አካውንት',
+        copyBtn: 'ቅዳ',
+        txRefLabel: 'የግብይት መለያ ቁጥር (Ref #)',
+        autoFillBtn: 'ናሙና ቁጥር ሙላ',
+        attachShotBtn: 'የደረሰኝ ፎቶ አያይዝ',
+        shotAttached: 'የደረሰኝ ፎቶ ተያይዟል ✓',
+        submitVerifyBtn: 'ለማረጋገጫ ላክ',
+        receiptVaultTitle: 'የተረጋገጡ ሪሲቶች ማህደር',
+        receiptVaultSub: 'ለግልዎ ወይም ለድርጅትዎ አካውንታንት ዝግጁ',
+        // Tenant Support Tab
+        reportIssueTitle: 'የህንጻ ብልሽት ያሳውቁ',
+        reportIssueSub: 'ቀጥታ ለማይ ፕላዛ አስተዳደር ይደርሳል',
+        selectCategory: 'የብልሽቱ አይነት',
+        descLabel: 'አጭር ማብራሪያ',
+        descPlaceholder: 'ለምሳሌ፡ የኩሽና ቧንቧ ውሃ ያፈሳል...',
+        attachFaultPhoto: 'የብልሽቱን ፎቶ አያይዝ',
+        faultPhotoAttached: 'የብልሽቱ ፎቶ ተያይዟል ✓',
+        sendManagementBtn: 'ቀጥታ ለአስተዳደሩ ላክ',
+        myRequestsTitle: 'የእኔ ጥያቄዎች — ቀጥታ ክትትል',
+        stepReported: 'ተመዝግቧል',
+        stepAssigned: 'ባለሙያ ተመድቧል',
+        stepFixed: 'ተጠግኖ ተረጋግጧል',
+        // Misc
+        poweredBy: 'Powered by MOHET Digital Solutions',
+        resetDemo: 'ዴሞ መልስ',
+        etb: 'ብር',
+        daysLate: 'ቀን ዘግይቷል'
+      }
+    };
+
+    const BANK_ACCOUNTS = {
+      CBE: { name: 'Commercial Bank of Ethiopia', acct: '1000492817304', holder: 'My Plaza Ayat Building' },
+      Telebirr: { name: 'Telebirr Merchant', acct: '0911 220 450', holder: 'My Plaza Ayat Finance' },
+      Dashen: { name: 'Dashen Bank', acct: '0048192041101', holder: 'My Plaza Ayat Building' },
+      Awash: { name: 'Awash Bank', acct: '0132098441200', holder: 'My Plaza Ayat Building' }
+    };
+
+    // Initial Seed Data Factory
+    function createInitialData() {
+      return {
+        units: [
+          {
+            id: 'G-01',
+            name: 'Foodland Cafe',
+            nameAm: 'ፉድላንድ ካፌ',
+            zone: 'commercial',
+            floor: 'Ground Floor',
+            floorAm: 'ግራውንድ ፎቅ',
+            baseRent: 145000,
+            vat: 21750,
+            totalRent: 166750,
+            utilityShare: 4500,
+            status: 'pending',
+            method: 'CBE',
+            source: 'Telegram',
+            txRef: 'FT2633290418',
+            timestampEn: 'Today, 2:14 PM',
+            timestampEc: 'ህዳር 19 • 8:14 ከሰዓት',
+            phone: '+251 911 482 109',
+            fiscalNo: '',
+            leaseStartEn: 'Sep 01, 2025',
+            leaseEndEn: 'Aug 31, 2027',
+            leaseEndEc: 'ነሐሴ 25, 2019 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 166750, vat: 21750, method: 'CBE', txRef: 'FT2629841209', fiscalNo: 'MOR-004741' },
+              { monthEn: 'Sep 2026', monthEc: 'መስከረም 2019', amount: 166750, vat: 21750, method: 'CBE', txRef: 'FT2626110483', fiscalNo: 'MOR-004688' }
+            ]
+          },
+          {
+            id: 'G-02',
+            name: 'Kids & Fashion Store',
+            nameAm: 'ኪድስ እና ፋሽን ሱቅ',
+            zone: 'commercial',
+            floor: 'Ground Floor',
+            floorAm: 'ግራውንድ ፎቅ',
+            baseRent: 65000,
+            vat: 9750,
+            totalRent: 74750,
+            utilityShare: 1800,
+            status: 'overdue',
+            method: 'CBE',
+            source: '',
+            txRef: '',
+            timestampEn: 'Due Nov 22',
+            timestampEc: 'ህዳር 13 ነበር',
+            phone: '+251 913 502 918',
+            fiscalNo: '',
+            leaseStartEn: 'Jun 01, 2025',
+            leaseEndEn: 'May 31, 2027',
+            leaseEndEc: 'ግንቦት 23, 2019 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 6,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 74750, vat: 9750, method: 'CBE', txRef: 'FT2629771022', fiscalNo: 'MOR-004735' }
+            ]
+          },
+          {
+            id: 'G-03',
+            name: 'Yazz Burger & Cafe',
+            nameAm: 'ያዝ በርገር እና ካፌ',
+            zone: 'commercial',
+            floor: 'Ground Floor',
+            floorAm: 'ግራውንድ ፎቅ',
+            baseRent: 110000,
+            vat: 16500,
+            totalRent: 126500,
+            utilityShare: 3800,
+            status: 'paid',
+            method: 'Telebirr',
+            source: 'Tenant Portal',
+            txRef: 'TB994812035',
+            timestampEn: 'Nov 02, 4:05 PM',
+            timestampEc: 'ጥቅምት 23 • 10:05 ከሰዓት',
+            phone: '+251 911 774 225',
+            fiscalNo: 'MOR-004812',
+            leaseStartEn: 'Dec 01, 2025',
+            leaseEndEn: 'Nov 30, 2027',
+            leaseEndEc: 'ህዳር 20, 2020 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 126500, vat: 16500, method: 'Telebirr', txRef: 'TB994812035', fiscalNo: 'MOR-004812' },
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 126500, vat: 16500, method: 'Telebirr', txRef: 'TB990128441', fiscalNo: 'MOR-004730' }
+            ]
+          },
+          {
+            id: '102',
+            name: 'Lotu Beauty & Spa',
+            nameAm: 'ሎቱ ቢዩቲ እና ስፓ',
+            zone: 'commercial',
+            floor: '1st Floor',
+            floorAm: '1ኛ ፎቅ',
+            baseRent: 95000,
+            vat: 14250,
+            totalRent: 109250,
+            utilityShare: 3200,
+            status: 'paid',
+            method: 'CBE',
+            source: 'Tenant Portal',
+            txRef: 'FT2631108472',
+            timestampEn: 'Nov 03, 10:25 AM',
+            timestampEc: 'ጥቅምት 24 • 4:25 ጠዋት',
+            phone: '+251 912 330 841',
+            fiscalNo: 'MOR-004819',
+            leaseStartEn: 'Jan 12, 2025',
+            leaseEndEn: 'Jan 12, 2027 (45 days)',
+            leaseEndEc: 'ጥር 4, 2019 (45 ቀን)',
+            leaseExpiryWarning: true,
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 109250, vat: 14250, method: 'CBE', txRef: 'FT2631108472', fiscalNo: 'MOR-004819' },
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 109250, vat: 14250, method: 'CBE', txRef: 'FT2628890124', fiscalNo: 'MOR-004728' }
+            ]
+          },
+          {
+            id: '201',
+            name: 'Ayat Dental Clinic',
+            nameAm: 'አያት የጥርስ ክሊኒክ',
+            zone: 'commercial',
+            floor: '2nd Floor',
+            floorAm: '2ኛ ፎቅ',
+            baseRent: 85000,
+            vat: 12750,
+            totalRent: 97750,
+            utilityShare: 2400,
+            status: 'paid',
+            method: 'CBE',
+            source: 'Telegram',
+            txRef: 'FT2630985512',
+            timestampEn: 'Nov 01, 11:10 AM',
+            timestampEc: 'ጥቅምት 22 • 5:10 ጠዋት',
+            phone: '+251 911 219 664',
+            fiscalNo: 'MOR-004805',
+            leaseStartEn: 'Mar 01, 2025',
+            leaseEndEn: 'Feb 28, 2028',
+            leaseEndEc: 'የካቲት 20, 2020 ዓ.ም',
+            whtApplies: true,
+            whtAmount: 2550,
+            whtCertRef: 'WHT-2019-084',
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 97750, vat: 12750, method: 'CBE', txRef: 'FT2630985512', fiscalNo: 'MOR-004805' }
+            ]
+          },
+          {
+            id: 'Apt 402',
+            name: 'Selamawit T.',
+            nameAm: 'ሰላማዊት ተ.',
+            zone: 'apartment',
+            floor: '4th Floor',
+            floorAm: '4ኛ ፎቅ',
+            baseRent: 45000,
+            vat: 0,
+            totalRent: 45000,
+            utilityShare: 1500,
+            status: 'paid',
+            method: 'Telebirr',
+            source: 'Tenant Portal',
+            txRef: 'TB993104482',
+            timestampEn: 'Nov 04, 9:18 AM',
+            timestampEc: 'ጥቅምት 25 • 3:18 ጠዋት',
+            phone: '+251 911 604 331',
+            fiscalNo: 'REC-001124',
+            leaseStartEn: 'Oct 01, 2025',
+            leaseEndEn: 'Sep 30, 2027',
+            leaseEndEc: 'መስከረም 19, 2020 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 45000, vat: 0, method: 'Telebirr', txRef: 'TB993104482', fiscalNo: 'REC-001124' }
+            ]
+          },
+          {
+            id: 'Apt 501',
+            name: 'Dawit M.',
+            nameAm: 'ዳዊት መ.',
+            zone: 'apartment',
+            floor: '5th Floor',
+            floorAm: '5ኛ ፎቅ',
+            baseRent: 48000,
+            vat: 0,
+            totalRent: 48000,
+            utilityShare: 1600,
+            status: 'pending',
+            method: 'Telebirr',
+            source: 'Telegram',
+            txRef: 'TB995284190',
+            timestampEn: 'Today, 11:42 AM',
+            timestampEc: 'ህዳር 19 • 5:42 ጠዋት',
+            phone: '+251 922 118 450',
+            fiscalNo: '',
+            leaseStartEn: 'Nov 01, 2025',
+            leaseEndEn: 'Oct 31, 2027',
+            leaseEndEc: 'ጥቅምት 20, 2020 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 48000, vat: 0, method: 'Telebirr', txRef: 'TB991200419', fiscalNo: 'REC-001098' }
+            ]
+          },
+          {
+            id: 'Apt 604',
+            name: 'Dr. Samuel K.',
+            nameAm: 'ዶ/ር ሳሙኤል ከ.',
+            zone: 'apartment',
+            floor: '6th Floor',
+            floorAm: '6ኛ ፎቅ',
+            baseRent: 52000,
+            vat: 0,
+            totalRent: 52000,
+            utilityShare: 2200,
+            status: 'overdue',
+            method: 'CBE',
+            source: '',
+            txRef: '',
+            timestampEn: 'Due Nov 23',
+            timestampEc: 'ህዳር 14 ነበር',
+            phone: '+251 911 890 123',
+            fiscalNo: '',
+            leaseStartEn: 'Aug 01, 2025',
+            leaseEndEn: 'Jul 31, 2027',
+            leaseEndEc: 'ሐምሌ 24, 2019 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 5,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 52000, vat: 0, method: 'CBE', txRef: 'FT2629410821', fiscalNo: 'REC-001092' },
+              { monthEn: 'Sep 2026', monthEc: 'መስከረም 2019', amount: 52000, vat: 0, method: 'CBE', txRef: 'FT2625983014', fiscalNo: 'REC-001045' }
+            ]
+          },
+          {
+            id: 'Apt 703',
+            name: 'Meron A.',
+            nameAm: 'ሜሮን አ.',
+            zone: 'apartment',
+            floor: '7th Floor',
+            floorAm: '7ኛ ፎቅ',
+            baseRent: 46000,
+            vat: 0,
+            totalRent: 46000,
+            utilityShare: 1500,
+            status: 'paid',
+            method: 'CBE',
+            source: 'Tenant Portal',
+            txRef: 'FT2631440219',
+            timestampEn: 'Nov 05, 1:50 PM',
+            timestampEc: 'ጥቅምት 26 • 7:50 ከሰዓት',
+            phone: '+251 912 441 902',
+            fiscalNo: 'REC-001129',
+            leaseStartEn: 'Jan 01, 2026',
+            leaseEndEn: 'Dec 31, 2027',
+            leaseEndEc: 'ታህሳስ 21, 2020 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 46000, vat: 0, method: 'CBE', txRef: 'FT2631440219', fiscalNo: 'REC-001129' }
+            ]
+          },
+          {
+            id: 'Apt 801',
+            name: 'Bereket H.',
+            nameAm: 'በረከት ሀ.',
+            zone: 'apartment',
+            floor: '8th Floor',
+            floorAm: '8ኛ ፎቅ',
+            baseRent: 50000,
+            vat: 0,
+            totalRent: 50000,
+            utilityShare: 1800,
+            status: 'pending',
+            method: 'CBE',
+            source: 'Telegram',
+            txRef: 'FT2633105579',
+            timestampEn: 'Yesterday, 6:20 PM',
+            timestampEc: 'ትላንት • 12:20 ምሽት',
+            phone: '+251 911 334 778',
+            fiscalNo: '',
+            leaseStartEn: 'Jul 01, 2025',
+            leaseEndEn: 'Jun 30, 2027',
+            leaseEndEc: 'ሰኔ 23, 2019 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Oct 2026', monthEc: 'ጥቅምት 2019', amount: 50000, vat: 0, method: 'CBE', txRef: 'FT2629331024', fiscalNo: 'REC-001089' }
+            ]
+          },
+          {
+            id: 'Apt 902',
+            name: 'Hana G.',
+            nameAm: 'ሀና ገ.',
+            zone: 'apartment',
+            floor: '9th Floor',
+            floorAm: '9ኛ ፎቅ',
+            baseRent: 55000,
+            vat: 0,
+            totalRent: 55000,
+            utilityShare: 1900,
+            status: 'paid',
+            method: 'CBE',
+            source: 'Tenant Portal',
+            txRef: 'FT2631882940',
+            timestampEn: 'Nov 03, 3:12 PM',
+            timestampEc: 'ጥቅምት 24 • 9:12 ከሰዓት',
+            phone: '+251 911 902 554',
+            fiscalNo: 'REC-001118',
+            leaseStartEn: 'May 01, 2025',
+            leaseEndEn: 'Apr 30, 2027',
+            leaseEndEc: 'ሚያዝያ 22, 2019 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 55000, vat: 0, method: 'CBE', txRef: 'FT2631882940', fiscalNo: 'REC-001118' }
+            ]
+          },
+          {
+            id: 'Apt 1001',
+            name: 'Abel D.',
+            nameAm: 'አቤል ደ.',
+            zone: 'apartment',
+            floor: '10th Floor (Penthouse)',
+            floorAm: '10ኛ ፎቅ (ፔንትሀውስ)',
+            baseRent: 75000,
+            vat: 0,
+            totalRent: 75000,
+            utilityShare: 2500,
+            status: 'paid',
+            method: 'CBE',
+            source: 'Telegram',
+            txRef: 'FT2630771294',
+            timestampEn: 'Nov 01, 8:45 AM',
+            timestampEc: 'ጥቅምት 22 • 2:45 ጠዋት',
+            phone: '+251 911 200 889',
+            fiscalNo: 'REC-001102',
+            leaseStartEn: 'Dec 01, 2025',
+            leaseEndEn: 'Nov 30, 2027',
+            leaseEndEc: 'ህዳር 20, 2020 ዓ.ም',
+            whtApplies: false,
+            whtAmount: 0,
+            daysLate: 0,
+            reminded: false,
+            flagNote: '',
+            history: [
+              { monthEn: 'Nov 2026', monthEc: 'ህዳር 2019', amount: 75000, vat: 0, method: 'CBE', txRef: 'FT2630771294', fiscalNo: 'REC-001102' }
+            ]
+          }
+        ],
+        repairs: [
+          {
+            id: 'REP-104',
+            unitId: 'Apt 604',
+            location: 'Floor 6 Hallway / Apt 604',
+            locationAm: '6ኛ ፎቅ ኮሪደር / ቤት 604',
+            category: 'Plumbing',
+            title: 'Water Pipe Leak near Meter',
+            titleAm: 'የውሃ ቧንቧ መፍሰስ',
+            technician: 'Unassigned',
+            cost: 4800,
+            status: 'open', // 'open' -> 'assigned' -> 'completed'
+            dateEn: 'Nov 28, 2026',
+            dateEc: 'ህዳር 19, 2019',
+            photoType: 'pipe',
+            hasBeforePhoto: true,
+            hasAfterPhoto: false
+          },
+          {
+            id: 'REP-103',
+            unitId: 'BUILDING',
+            location: 'Main Elevator',
+            locationAm: 'ዋናው ሊፍት',
+            category: 'Elevator',
+            title: 'Door Sensor Servicing',
+            titleAm: 'የበር ሴንሰር ጥገና',
+            technician: 'EthioLift Tech',
+            cost: 14500,
+            status: 'assigned',
+            dateEn: 'Nov 26, 2026',
+            dateEc: 'ህዳር 17, 2019',
+            photoType: 'elevator',
+            hasBeforePhoto: true,
+            hasAfterPhoto: false
+          },
+          {
+            id: 'REP-102',
+            unitId: 'G-01',
+            location: 'G-01 | Foodland Cafe',
+            locationAm: 'G-01 | ፉድላንድ ካፌ',
+            category: 'Plumbing',
+            title: 'Kitchen Drain Line Servicing',
+            titleAm: 'የኩሽና ፍሳሽ ማስተካከያ',
+            technician: 'Tekle Plumbing',
+            cost: 2500,
+            status: 'completed',
+            dateEn: 'Nov 21, 2026',
+            dateEc: 'ህዳር 12, 2019',
+            photoType: 'pipe',
+            hasBeforePhoto: true,
+            hasAfterPhoto: true
+          },
+          {
+            id: 'REP-101',
+            unitId: 'BUILDING',
+            location: 'Basement Generator Room',
+            locationAm: 'ቤዝመንት ጄኔሬተር ክፍል',
+            category: 'Power/Generator',
+            title: 'Diesel Filter & Oil Change',
+            titleAm: 'የጄኔሬተር ፊልተር እና ዘይት ቅያሪ',
+            technician: 'PowerGen Addis',
+            cost: 6200,
+            status: 'completed',
+            dateEn: 'Nov 15, 2026',
+            dateEc: 'ህዳር 6, 2019',
+            photoType: 'power',
+            hasBeforePhoto: true,
+            hasAfterPhoto: true
+          }
+        ]
+      };
+    }
+
+    // Master Application State
+    let state = {
+      role: 'owner',              // 'owner' | 'tenant'
+      ownerTab: 'overview',       // 'overview' | 'units' | 'receipts' | 'repairs'
+      tenantTab: 'home',          // 'home' | 'pay' | 'support'
+      activeTenantId: 'Apt 604',  // 'G-01' (Foodland Cafe) | 'Apt 604' (Dr. Samuel K.)
+      lang: 'en',                 // 'en' | 'am'
+      calendar: 'ec',             // 'ec' | 'greg'
+      searchQuery: '',
+      unitFilter: 'all',
+      // Tenant Form Transient State
+      payChannel: 'CBE',
+      payRefInput: '',
+      payShotAttached: false,
+      faultCategory: 'Plumbing',
+      faultDescInput: '',
+      faultPhotoAttached: false,
+      ...createInitialData()
+    };
+
+    // Modal Transient Flags
+    let verifyAfterPhotoAttached = false;
+    let newManagerFaultPhotoAttached = false;
+
+    // Helpers
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function fmtETB(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getActiveTenant() {
+      return state.units.find(u => u.id === state.activeTenantId) || state.units[0];
+    }
+
+    // Live Derived Metrics Calculator
+    function getMetrics() {
+      const totalRent = state.units.reduce((s, u) => s + u.totalRent, 0);
+      const paidUnits = state.units.filter(u => u.status === 'paid');
+      const pendingUnits = state.units.filter(u => u.status === 'pending');
+      const overdueUnits = state.units.filter(u => u.status === 'overdue' || u.status === 'flagged');
+
+      const collected = paidUnits.reduce((s, u) => s + u.totalRent, 0);
+      const overdueTotal = overdueUnits.reduce((s, u) => s + u.totalRent, 0);
+      const collectedPct = totalRent > 0 ? Math.round((collected / totalRent) * 100) : 0;
+
+      const commAll = state.units.filter(u => u.zone === 'commercial');
+      const commTotal = commAll.reduce((s, u) => s + u.totalRent, 0);
+      const commPaid = commAll.filter(u => u.status === 'paid').reduce((s, u) => s + u.totalRent, 0);
+      const commPct = commTotal > 0 ? Math.round((commPaid / commTotal) * 100) : 0;
+
+      const aptAll = state.units.filter(u => u.zone === 'apartment');
+      const aptTotal = aptAll.reduce((s, u) => s + u.totalRent, 0);
+      const aptPaid = aptAll.filter(u => u.status === 'paid').reduce((s, u) => s + u.totalRent, 0);
+      const aptPct = aptTotal > 0 ? Math.round((aptPaid / aptTotal) * 100) : 0;
+
+      const vatCollected = paidUnits.reduce((s, u) => s + u.vat, 0);
+      const rentWht = paidUnits.reduce((s, u) => s + (u.whtAmount || 0), 0);
+      const repairWht = state.repairs.filter(r => r.cost > 10000).reduce((s, r) => s + Math.round(r.cost * 0.03), 0);
+
+      const openRepairs = state.repairs.filter(r => r.status !== 'completed');
+      const repairSpend = state.repairs.reduce((s, r) => s + r.cost, 0);
+
+      return {
+        totalRent,
+        collected,
+        collectedPct,
+        overdueTotal,
+        overdueCount: overdueUnits.length,
+        pendingCount: pendingUnits.length,
+        pendingUnits,
+        overdueUnits,
+        paidUnits,
+        paidCount: paidUnits.length,
+        commTotal,
+        commPaid,
+        commPct,
+        aptTotal,
+        aptPaid,
+        aptPct,
+        vatCollected,
+        whtTotal: rentWht + repairWht,
+        openRepairsCount: openRepairs.length,
+        repairSpend
+      };
+    }
+
+    // Non-blocking Executive Toast Notification
+    function showToast(message, type = 'success') {
+      const host = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-[#071D19]/95 border-emerald-500/45 text-emerald-100',
+        info: 'bg-[#071924]/95 border-cyan-500/45 text-cyan-100',
+        amber: 'bg-[#211706]/95 border-amber-500/45 text-amber-100',
+        rose: 'bg-[#230912]/95 border-rose-500/45 text-rose-100'
+      };
+      const icon = type === 'success'
+        ? `<svg class="h-4 w-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>`
+        : type === 'rose'
+          ? `<svg class="h-4 w-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`
+          : `<svg class="h-4 w-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`;
+
+      el.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-xs font-semibold shadow-2xl backdrop-blur-xl animate-toastIn ${styles[type] || styles.success}`;
+      el.innerHTML = `${icon}<span class="leading-snug">${esc(message)}</span>`;
+      host.appendChild(el);
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => el.remove(), 320);
+      }, 3400);
+    }
+
+    // Reliable Clipboard Copy using execCommand (works cleanly in iframes & mobile browsers)
+    function copyTextSafe(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label} copied: ${text}`, 'info');
+      } catch (e) {
+        showToast(`${label}: ${text}`, 'info');
+      }
+    }
+
+    // Top Chrome & Bottom Dock Renderer
+    function updateChrome() {
+      const m = getMetrics();
+      document.getElementById('header-title').textContent = t('appTitle');
+      document.getElementById('header-subtitle').textContent = t('appSubtitle');
+      document.getElementById('cal-label').textContent = state.calendar === 'ec' ? 'ህዳር 2019' : 'Nov 2026';
+      document.getElementById('lang-label').textContent = state.lang === 'en' ? 'አማ' : 'EN';
+      document.getElementById('role-label-owner').textContent = t('roleOwner');
+      document.getElementById('role-label-tenant').textContent = t('roleTenant');
+
+      const ownerBtn = document.getElementById('role-btn-owner');
+      const tenantBtn = document.getElementById('role-btn-tenant');
+      const ownerDot = document.getElementById('role-owner-dot');
+
+      if (state.role === 'owner') {
+        ownerBtn.className = 'relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all duration-200 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-white border border-cyan-400/35 shadow-sm';
+        tenantBtn.className = 'relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent';
+      } else {
+        tenantBtn.className = 'relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-bold transition-all duration-200 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-white border border-cyan-400/35 shadow-sm';
+        ownerBtn.className = 'relative flex items-center justify-center gap-1.5 rounded-xl py-2 px-2 text-xs font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent';
+      }
+
+      // Show subtle live notification dot on Owner role toggle if pending slips exist while viewing Tenant Portal
+      if (state.role === 'tenant' && m.pendingCount > 0) {
+        ownerDot.classList.remove('hidden');
+      } else {
+        ownerDot.classList.add('hidden');
+      }
+
+      // Render Dynamic Bottom Dock
+      const nav = document.getElementById('bottom-nav');
+      if (state.role === 'owner') {
+        const ownerTabs = [
+          {
+            id: 'overview',
+            label: t('navOverview'),
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>`
+          },
+          {
+            id: 'units',
+            label: t('navUnits'),
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`
+          },
+          {
+            id: 'receipts',
+            label: t('navReceipts'),
+            badge: m.pendingCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-extrabold text-white ring-2 ring-[#060A13]">${m.pendingCount}</span>` : '',
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>`
+          },
+          {
+            id: 'repairs',
+            label: t('navRepairs'),
+            badge: m.openRepairsCount > 0 ? `<span class="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-slate-950 ring-2 ring-[#060A13]">${m.openRepairsCount}</span>` : '',
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+          }
+        ];
+
+        nav.innerHTML = `
+          <div class="grid grid-cols-4 gap-1">
+            ${ownerTabs.map(tab => `
+              <button
+                type="button"
+                onclick="switchOwnerTab('${tab.id}')"
+                class="flex flex-col items-center justify-center gap-1 rounded-2xl py-1.5 transition active:scale-95 ${
+                  state.ownerTab === tab.id
+                    ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20'
+                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }"
+              >
+                <div class="relative">${tab.icon}${tab.badge || ''}</div>
+                <span class="text-[10px] font-semibold truncate max-w-full px-0.5">${tab.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const tenant = getActiveTenant();
+        const myOpenFaults = state.repairs.filter(r => r.unitId === tenant.id && r.status !== 'completed').length;
+        const tenantTabs = [
+          {
+            id: 'home',
+            label: t('navMyUnit'),
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
+          },
+          {
+            id: 'pay',
+            label: t('navPayReceipts'),
+            badge: (tenant.status === 'overdue' || tenant.status === 'flagged')
+              ? `<span class="absolute -top-1 -right-2 flex h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-[#060A13]"></span>`
+              : tenant.status === 'pending'
+                ? `<span class="absolute -top-1 -right-2 flex h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-[#060A13]"></span>`
+                : '',
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`
+          },
+          {
+            id: 'support',
+            label: t('navSupport'),
+            badge: myOpenFaults > 0 ? `<span class="absolute -top-1.5 -right-2.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-cyan-400 px-1 text-[10px] font-extrabold text-slate-950 ring-2 ring-[#060A13]">${myOpenFaults}</span>` : '',
+            icon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+          }
+        ];
+
+        nav.innerHTML = `
+          <div class="grid grid-cols-3 gap-1.5">
+            ${tenantTabs.map(tab => `
+              <button
+                type="button"
+                onclick="switchTenantTab('${tab.id}')"
+                class="flex flex-col items-center justify-center gap-1 rounded-2xl py-1.5 transition active:scale-95 ${
+                  state.tenantTab === tab.id
+                    ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
+                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }"
+              >
+                <div class="relative">${tab.icon}${tab.badge || ''}</div>
+                <span class="text-[10px] font-semibold truncate max-w-full px-1">${tab.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // Navigation & Global Toggles
+    function switchRole(role) {
+      state.role = role;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function switchOwnerTab(tab) {
+      state.role = 'owner';
+      state.ownerTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function switchTenantTab(tab) {
+      state.role = 'tenant';
+      state.tenantTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function switchTenantProfile(unitId) {
+      state.activeTenantId = unitId;
+      state.payRefInput = '';
+      state.payShotAttached = false;
+      state.faultDescInput = '';
+      state.faultPhotoAttached = false;
+      renderApp();
+    }
+
+    function toggleCalendar() {
+      state.calendar = state.calendar === 'ec' ? 'greg' : 'ec';
+      renderApp();
+      showToast(
+        state.calendar === 'ec'
+          ? 'Ethiopian Calendar Active (ህዳር 2019 E.C.)'
+          : 'Gregorian Calendar Active (Nov 2026)',
+        'info'
+      );
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'am' : 'en';
+      renderApp();
+    }
+
+    function resetDemo() {
+      const fresh = createInitialData();
+      state.units = fresh.units;
+      state.repairs = fresh.repairs;
+      state.searchQuery = '';
+      state.unitFilter = 'all';
+      state.payRefInput = '';
+      state.payShotAttached = false;
+      state.faultDescInput = '';
+      state.faultPhotoAttached = false;
+      renderApp();
+      showToast(
+        state.lang === 'en'
+          ? 'Demo restored to initial live pitch state.'
+          : 'የዴሞ መረጃ ወደ መጀመሪያው ተመልሷል።',
+        'info'
+      );
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="pt-4 pb-2 flex items-center justify-between border-t border-white/[0.08] text-[11px] text-slate-500">
+          <span class="font-medium tracking-wide">${t('poweredBy')}</span>
+          <button type="button" onclick="resetDemo()" class="text-slate-400 hover:text-cyan-400 underline decoration-slate-700 underline-offset-2 transition">
+            ${t('resetDemo')}
+          </button>
+        </footer>
+      `;
+    }
+
+    /* =========================================================================
+       PORTAL 1: OWNER / MANAGER — TAB 1 (OVERVIEW)
+    ========================================================================= */
+    function renderOwnerOverview() {
+      const m = getMetrics();
+      const period = state.calendar === 'ec' ? 'ህዳር 2019 E.C.' : 'November 2026';
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          <!-- Period Heading -->
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">${t('executiveLabel')}</p>
+              <h2 class="text-lg font-extrabold text-white mt-0.5">${period}</h2>
+            </div>
+            <span class="rounded-xl bg-[#0B1120] border border-white/[0.08] px-2.5 py-1 text-[11px] font-semibold text-slate-300 tabular-nums">
+              12 ${state.lang === 'en' ? 'Units' : 'ቤቶች'}
+            </span>
+          </div>
+
+          <!-- Hero Glass Card: Collected This Month -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0E182B] via-[#0B1120] to-[#081A1C] border border-white/[0.1] p-4 shadow-2xl shadow-black/40">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-medium text-slate-400">${t('collectedMonth')}</p>
+                <div class="flex items-baseline gap-1.5 mt-1 tabular-nums">
+                  <span class="text-3xl font-extrabold tracking-tight text-white">${fmtETB(m.collected)}</span>
+                  <span class="text-xs font-bold text-emerald-400">${t('etb')}</span>
+                </div>
+              </div>
+              <span class="rounded-2xl bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-sm font-extrabold text-emerald-400 tabular-nums">
+                ${m.collectedPct}%
+              </span>
+            </div>
+
+            <!-- Animated Cyan-Emerald Progress Bar -->
+            <div class="mt-3.5 h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden p-0.5">
+              <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 transition-all duration-500" style="width: ${m.collectedPct}%"></div>
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400 tabular-nums">
+              <span><strong class="text-slate-200">${m.paidCount}/12</strong> ${t('unitsVerified')}</span>
+              <span>${t('ofTotal')} <strong class="text-slate-200">${fmtETB(m.totalRent)} ${t('etb')}</strong></span>
+            </div>
+          </section>
+
+          <!-- 2-Column Metric Cards -->
+          <section class="grid grid-cols-2 gap-3">
+            <!-- Overdue Balance -->
+            <button type="button" onclick="jumpToFilteredUnits('overdue')" class="text-left rounded-2xl bg-[#0B1120] hover:bg-slate-900/90 active:scale-[0.98] transition border border-rose-500/25 p-3.5 shadow-lg">
+              <div class="flex items-center justify-between">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </span>
+                <span class="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-400 tabular-nums">${m.overdueCount} ${t('unitsLate')}</span>
+              </div>
+              <p class="mt-2.5 text-[11px] font-medium text-slate-400">${t('overdueBalance')}</p>
+              <p class="mt-0.5 text-lg font-extrabold text-rose-400 tabular-nums">${fmtETB(m.overdueTotal)} <span class="text-[10px] font-semibold">${t('etb')}</span></p>
+            </button>
+
+            <!-- Pending Approvals -->
+            <button type="button" onclick="switchOwnerTab('receipts')" class="text-left rounded-2xl bg-[#0B1120] hover:bg-slate-900/90 active:scale-[0.98] transition border ${m.pendingCount > 0 ? 'border-amber-500/35' : 'border-emerald-500/25'} p-3.5 shadow-lg">
+              <div class="flex items-center justify-between">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl ${m.pendingCount > 0 ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400'}">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </span>
+                <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+              <p class="mt-2.5 text-[11px] font-medium text-slate-400">${t('pendingApprovals')}</p>
+              <p class="mt-0.5 text-lg font-extrabold tabular-nums ${m.pendingCount > 0 ? 'text-amber-400' : 'text-emerald-400'}">
+                ${m.pendingCount} <span class="text-[11px] font-semibold text-slate-300">${m.pendingCount > 0 ? t('tapToReview') : t('allVerified')}</span>
+              </p>
+            </button>
+          </section>
+
+          <!-- Compact Repair Expenses & Open Faults Bar -->
+          <button type="button" onclick="switchOwnerTab('repairs')" class="w-full flex items-center justify-between rounded-2xl bg-[#0B1120] hover:bg-slate-900/90 active:scale-[0.99] transition border border-white/[0.08] p-3.5 shadow-md">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <div class="text-left">
+                <p class="text-[11px] font-medium text-slate-400">${t('repairExpenses')}</p>
+                <p class="text-base font-extrabold text-white tabular-nums">${fmtETB(m.repairSpend)} <span class="text-xs font-semibold text-slate-400">${t('etb')}</span></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-full ${m.openRepairsCount > 0 ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'} border px-2.5 py-1 text-[11px] font-bold tabular-nums">
+                ${m.openRepairsCount} ${t('openFaults')}
+              </span>
+              <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+          </button>
+
+          <!-- Dual-Zone Collection Breakdown -->
+          <section class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">${t('dualZoneTitle')}</h3>
+              <span class="text-[11px] font-bold text-cyan-400">G–10</span>
+            </div>
+
+            <!-- Commercial G-3 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+                  ${t('commercialZone')}
+                </span>
+                <span class="font-extrabold text-white tabular-nums">${m.commPct}%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="h-full rounded-full bg-cyan-400 transition-all duration-500" style="width: ${m.commPct}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
+                <span>${fmtETB(m.commPaid)} ${t('etb')}</span>
+                <span>${t('ofTotal')} ${fmtETB(m.commTotal)} ${t('etb')} (+15% VAT)</span>
+              </div>
+            </div>
+
+            <!-- Apartments 4-10 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  ${t('apartmentZone')}
+                </span>
+                <span class="font-extrabold text-white tabular-nums">${m.aptPct}%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                <div class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: ${m.aptPct}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
+                <span>${fmtETB(m.aptPaid)} ${t('etb')}</span>
+                <span>${t('ofTotal')} ${fmtETB(m.aptTotal)} ${t('etb')}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tax & Compliance Snapshot Card -->
+          <section class="rounded-2xl bg-gradient-to-b from-[#0E1729] to-[#0B1120] border border-cyan-500/20 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">${t('taxSnapshotTitle')}</h3>
+              </div>
+              <span class="rounded-md bg-emerald-500/15 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-400">MoR Ready</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-[#060A13]/90 border border-white/[0.07] p-3">
+                <p class="text-[10px] font-medium text-slate-400">${t('vatCollected')}</p>
+                <p class="text-sm font-extrabold text-emerald-400 mt-1 tabular-nums">${fmtETB(m.vatCollected)} <span class="text-[10px]">${t('etb')}</span></p>
+              </div>
+              <div class="rounded-xl bg-[#060A13]/90 border border-white/[0.07] p-3">
+                <p class="text-[10px] font-medium text-slate-400">${t('whtFlagged')}</p>
+                <p class="text-sm font-extrabold text-cyan-300 mt-1 tabular-nums">${fmtETB(m.whtTotal)} <span class="text-[10px]">${t('etb')}</span></p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 text-[11px] font-semibold text-emerald-300">
+              <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>${t('cashRuleBadge')}</span>
+            </div>
+
+            <button
+              type="button"
+              onclick="exportAccountantCSV()"
+              class="w-full flex items-center justify-center gap-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 active:scale-[0.98] transition border border-cyan-500/35 py-2.5 text-xs font-extrabold text-cyan-300"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              ${t('exportCsv')}
+            </button>
+          </section>
+
+          <!-- Smart Alerts & Quick Actions -->
+          <section class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 px-0.5">${t('smartAlertsTitle')}</h3>
+
+            ${m.pendingCount > 0 ? `
+              <div onclick="switchOwnerTab('receipts')" class="cursor-pointer rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-amber-200 tabular-nums">${m.pendingCount} ${t('pendingSlipsBanner')}</p>
+                    <p class="text-[11px] text-amber-200/75 mt-0.5 leading-snug">${t('pendingSlipsSub')}</p>
+                  </div>
+                </div>
+                <span class="shrink-0 rounded-xl bg-amber-400 px-3 py-1.5 text-[11px] font-extrabold text-slate-950">${t('reviewBtn')}</span>
+              </div>
+            ` : ''}
+
+            ${m.overdueUnits.map(u => `
+              <div class="rounded-2xl bg-[#0B1120] border border-rose-500/30 p-3.5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5">
+                    <span class="mt-1 flex h-2 w-2 shrink-0 rounded-full bg-rose-500"></span>
+                    <div>
+                      <p class="text-xs font-bold text-white">${esc(u.id)} • ${esc(state.lang === 'am' ? u.nameAm : u.name)}</p>
+                      <p class="text-[11px] text-rose-400 font-semibold mt-0.5 tabular-nums">${fmtETB(u.totalRent)} ${t('etb')} • ${u.daysLate || 1} ${t('daysLate')}</p>
+                    </div>
+                  </div>
+                  <span class="rounded-lg bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-400">${u.status === 'flagged' ? t('stFlagged') : t('stOverdue')}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="sendTelegramReminder('${u.id}')"
+                  class="w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition active:scale-[0.98] ${
+                    u.reminded
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                      : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30'
+                  }"
+                >
+                  ${u.reminded
+                    ? `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span>${t('remindedText')}</span>`
+                    : `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>${t('sendReminder')}</span>`
+                  }
+                </button>
+              </div>
+            `).join('')}
+
+            <!-- Lease Expiry Warning: Lotu Beauty & Spa -->
+            <div onclick="openUnitModal('102')" class="cursor-pointer rounded-2xl bg-[#0B1120] hover:bg-slate-900 border border-cyan-500/30 p-3.5 flex items-start gap-3 active:scale-[0.99] transition">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-block rounded-md bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300 uppercase tracking-wide">${t('leaseWarningTag')}</span>
+                <p class="text-xs font-bold text-white mt-1 leading-snug">${t('leaseWarningTitle')}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${t('leaseWarningSub')}</p>
+              </div>
+            </div>
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function jumpToFilteredUnits(filter) {
+      state.unitFilter = filter;
+      switchOwnerTab('units');
+    }
+
+    function sendTelegramReminder(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+      u.reminded = true;
+      renderApp();
+      showToast(
+        state.lang === 'en'
+          ? `Telegram reminder sent to ${u.name} (${fmtETB(u.totalRent)} ETB).`
+          : `ለ${u.nameAm} የክፍያ ማስታወሻ በቴሌግራም ተልኳል።`,
+        'info'
+      );
+    }
+
+    /* =========================================================================
+       PORTAL 1: OWNER / MANAGER — TAB 2 (UNITS DIRECTORY)
+    ========================================================================= */
+    function renderOwnerUnits() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.units.filter(u => {
+        if (state.unitFilter === 'commercial' && u.zone !== 'commercial') return false;
+        if (state.unitFilter === 'apartment' && u.zone !== 'apartment') return false;
+        if (state.unitFilter === 'paid' && u.status !== 'paid') return false;
+        if (state.unitFilter === 'pending' && u.status !== 'pending') return false;
+        if (state.unitFilter === 'overdue' && !(u.status === 'overdue' || u.status === 'flagged')) return false;
+        if (q) {
+          const hay = `${u.id} ${u.name} ${u.nameAm} ${u.floor} ${u.floorAm}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const pills = [
+        { id: 'all', label: t('fAll') },
+        { id: 'commercial', label: t('fComm') },
+        { id: 'apartment', label: t('fApt') },
+        { id: 'paid', label: t('fPaid') },
+        { id: 'pending', label: t('fPending') },
+        { id: 'overdue', label: t('fOverdue') }
+      ];
+
+      return `
+        <div class="animate-fadeIn space-y-3.5">
+          <!-- Search Bar -->
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="text"
+              value="${esc(state.searchQuery)}"
+              oninput="handleUnitSearch(this.value)"
+              placeholder="${t('searchPlaceholder')}"
+              class="w-full rounded-2xl bg-[#0B1120] border border-white/[0.08] pl-10 pr-4 py-3 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 transition"
+            />
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${pills.map(p => `
+              <button
+                type="button"
+                onclick="setUnitFilter('${p.id}')"
+                class="shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition active:scale-95 border ${
+                  state.unitFilter === p.id
+                    ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
+                    : 'bg-[#0B1120] text-slate-400 border-white/[0.08] hover:text-slate-200'
+                }"
+              >
+                ${p.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Units List -->
+          <div class="space-y-2.5">
+            ${filtered.length === 0 ? `
+              <div class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-8 text-center">
+                <p class="text-sm font-semibold text-slate-300">No matching units</p>
+                <button type="button" onclick="setUnitFilter('all'); handleUnitSearch('')" class="mt-2 text-xs font-bold text-cyan-400">Reset Filters</button>
+              </div>
+            ` : filtered.map(u => {
+              const badgeStyles = {
+                paid: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                pending: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+                overdue: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+                flagged: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+              };
+              const badgeLabel = u.status === 'paid' ? t('stPaidShort') : u.status === 'pending' ? t('stPendingShort') : u.status === 'flagged' ? t('stFlagged') : t('stOverdue');
+              const zoneStyle = u.zone === 'commercial'
+                ? 'text-cyan-300 bg-cyan-500/10 border-cyan-500/25'
+                : 'text-indigo-300 bg-indigo-500/10 border-indigo-500/25';
+
+              return `
+                <button
+                  type="button"
+                  onclick="openUnitModal('${u.id}')"
+                  class="w-full text-left rounded-2xl bg-[#0B1120] hover:bg-slate-900/90 active:scale-[0.99] transition border border-white/[0.08] p-3.5 shadow-sm"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="shrink-0 rounded-xl border px-2 py-1 text-[11px] font-extrabold ${zoneStyle}">${esc(u.id)}</span>
+                      <div class="min-w-0">
+                        <p class="text-sm font-bold text-white truncate">${esc(state.lang === 'am' ? u.nameAm : u.name)}</p>
+                        <p class="text-[11px] text-slate-400 truncate">${esc(state.lang === 'am' ? u.floorAm : u.floor)} ${u.vat > 0 ? '• +15% VAT' : ''}</p>
+                      </div>
+                    </div>
+                    <span class="shrink-0 rounded-lg border px-2 py-0.5 text-[10px] font-bold ${badgeStyles[u.status]}">${badgeLabel}</span>
+                  </div>
+
+                  <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${u.whtApplies ? `<span class="rounded-md bg-cyan-500/10 border border-cyan-500/25 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">3% WHT</span>` : ''}
+                      ${u.leaseExpiryWarning ? `<span class="rounded-md bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">Expires 45d</span>` : ''}
+                      ${u.status === 'pending' ? `<span class="text-[11px] font-medium text-amber-300">${esc(u.method)} • ${esc(u.source || 'Portal')}</span>` : ''}
+                      ${u.status === 'overdue' ? `<span class="text-[11px] font-semibold text-rose-400">${u.daysLate} ${t('daysLate')}</span>` : ''}
+                      ${u.status === 'paid' && !u.leaseExpiryWarning && !u.whtApplies ? `<span class="text-[11px] text-slate-400">${esc(u.method)} Verified</span>` : ''}
+                    </div>
+                    <div class="text-right shrink-0 tabular-nums">
+                      <span class="font-extrabold text-white">${fmtETB(u.totalRent)}</span>
+                      <span class="text-[10px] font-semibold text-slate-400 ml-0.5">${t('etb')}</span>
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function handleUnitSearch(val) {
+      state.searchQuery = val;
+      renderApp(true);
+    }
+
+    function setUnitFilter(filter) {
+      state.unitFilter = filter;
+      renderApp();
+    }
+
+    /* =========================================================================
+       PORTAL 1: OWNER / MANAGER — TAB 3 (RECEIPTS APPROVAL QUEUE + ARCHIVE)
+    ========================================================================= */
+    function renderOwnerReceipts() {
+      const m = getMetrics();
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          <!-- Queue Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </span>
+                ${t('receiptQueueTitle')}
+              </h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">${t('receiptQueueSub')}</p>
+            </div>
+            <span class="rounded-full border px-2.5 py-1 text-[11px] font-extrabold tabular-nums ${m.pendingCount > 0 ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}">
+              ${m.pendingCount} ${state.lang === 'en' ? 'Pending' : 'ቀሪ'}
+            </span>
+          </div>
+
+          <!-- Incoming Pending Receipts -->
+          <section class="space-y-3">
+            ${m.pendingUnits.length === 0 ? `
+              <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-6 text-center space-y-2">
+                <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h3 class="text-sm font-bold text-emerald-200">${t('noPendingTitle')}</h3>
+                <p class="text-xs text-emerald-200/75">${t('noPendingSub')}</p>
+              </div>
+            ` : m.pendingUnits.map(u => {
+              const isOver50k = u.totalRent > 50000;
+              const channelStyle = u.method === 'CBE'
+                ? 'bg-purple-500/20 text-purple-300 border-purple-500/35'
+                : u.method === 'Telebirr'
+                  ? 'bg-sky-500/20 text-sky-300 border-sky-500/35'
+                  : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/35';
+              const timeStr = state.calendar === 'ec' ? u.timestampEc : u.timestampEn;
+
+              return `
+                <div id="receipt-card-${u.id.replace(/\s+/g, '-')}" class="rounded-2xl bg-[#0B1120] border border-white/[0.1] p-4 space-y-3 shadow-xl transition-all duration-200">
+                  <!-- Top Metadata -->
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="rounded-lg border px-2 py-0.5 text-[10px] font-extrabold ${channelStyle}">${esc(u.method)}</span>
+                        <span class="rounded-lg bg-white/[0.06] px-2 py-0.5 text-[10px] font-bold text-slate-200">${esc(u.id)}</span>
+                        <span class="rounded-lg bg-cyan-500/10 border border-cyan-500/20 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300">${esc(u.source || 'Tenant Portal')}</span>
+                      </div>
+                      <h3 class="text-sm font-extrabold text-white mt-1.5 truncate">${esc(state.lang === 'am' ? u.nameAm : u.name)}</h3>
+                      <p class="text-[10px] text-slate-400 mt-0.5">${esc(timeStr)}</p>
+                    </div>
+                    <div class="text-right shrink-0 tabular-nums">
+                      <p class="text-base font-extrabold text-white">${fmtETB(u.totalRent)}</p>
+                      <p class="text-[10px] font-bold text-cyan-400">${t('etb')}${u.vat > 0 ? ' (+VAT)' : ''}</p>
+                    </div>
+                  </div>
+
+                  <!-- Visual Mock Transfer Slip Preview -->
+                  <button type="button" onclick="openSlipModal('${u.id}')" class="w-full text-left rounded-xl bg-[#060A13] hover:bg-slate-900/90 border border-white/[0.08] p-2.5 flex items-center justify-between gap-2 transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${u.method === 'CBE' ? 'bg-purple-500/20 text-purple-300' : 'bg-sky-500/20 text-sky-300'} font-extrabold text-[10px]">
+                        ${esc(u.method.slice(0, 3).toUpperCase())}
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-[10px] text-slate-400">Transfer Slip Reference</p>
+                        <p class="text-xs font-mono font-bold text-white truncate">${esc(u.txRef)}</p>
+                      </div>
+                    </div>
+                    <span class="shrink-0 rounded-lg bg-white/[0.06] px-2 py-1 text-[10px] font-bold text-cyan-300">${t('viewSlip')} ↗</span>
+                  </button>
+
+                  <!-- Compliance Badge -->
+                  <div class="flex items-center gap-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300">
+                    <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>${isOver50k ? t('bank50kVerified') : t('bankVerified')}</span>
+                  </div>
+
+                  <!-- Action Row: Flag Issue + 1-Tap Approve -->
+                  <div class="grid grid-cols-5 gap-2">
+                    <button
+                      type="button"
+                      onclick="flagReceipt('${u.id}')"
+                      class="col-span-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 transition border border-rose-500/30 py-2.5 text-xs font-bold text-rose-300"
+                    >
+                      ${t('flagIssue')}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="approveReceipt('${u.id}')"
+                      class="col-span-3 flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20"
+                    >
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span>${t('approveIssue')}</span>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- Verified Receipts Archive -->
+          <section class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between px-0.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">${t('verifiedArchiveTitle')}</h3>
+              <span class="text-[11px] font-semibold text-emerald-400 tabular-nums">${m.paidCount} Verified</span>
+            </div>
+
+            <div class="space-y-2">
+              ${m.paidUnits.map(u => `
+                <button
+                  type="button"
+                  onclick="openDigitalReceiptModal('${u.id}')"
+                  class="w-full text-left rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.99] transition border border-white/[0.08] px-3.5 py-3 flex items-center justify-between gap-2"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-white truncate">${esc(u.id)} • ${esc(state.lang === 'am' ? u.nameAm : u.name)}</p>
+                      <p class="text-[10px] font-mono text-slate-400 truncate">${esc(u.method)} • ${esc(u.fiscalNo || 'ARCHIVED')}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 tabular-nums">
+                    <p class="text-xs font-extrabold text-emerald-400">${fmtETB(u.totalRent)} ${t('etb')}</p>
+                    <p class="text-[10px] text-slate-500">View Receipt →</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    // 1-Tap Approve Receipt (Updates Owner Metrics + Live Tenant Portal Status + Archive)
+    function approveReceipt(unitId, optionalFiscalNo = '') {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u || u.status === 'paid') return;
+
+      const cardEl = document.getElementById(`receipt-card-${unitId.replace(/\s+/g, '-')}`);
+      const commit = () => {
+        u.status = 'paid';
+        u.daysLate = 0;
+        u.flagNote = '';
+        u.fiscalNo = optionalFiscalNo.trim() || (u.zone === 'commercial'
+          ? `MOR-0048${Math.floor(25 + Math.random() * 65)}`
+          : `REC-0011${Math.floor(35 + Math.random() * 60)}`);
+
+        // Avoid duplicate Nov entry
+        if (!u.history.some(h => h.monthEn === 'Nov 2026')) {
+          u.history.unshift({
+            monthEn: 'Nov 2026',
+            monthEc: 'ህዳር 2019',
+            amount: u.totalRent,
+            vat: u.vat,
+            method: u.method,
+            txRef: u.txRef,
+            fiscalNo: u.fiscalNo
+          });
+        }
+        closeModal();
+        renderApp();
+        showToast(
+          state.lang === 'en'
+            ? `Approved! Official receipt issued to ${u.name} (live in Tenant Portal).`
+            : `ጸድቋል! ዲጂታል ሪሲት ለ${u.nameAm} ተልኳል።`,
+          'success'
+        );
+      };
+
+      if (cardEl) {
+        cardEl.classList.add('opacity-0', 'scale-95');
+        setTimeout(commit, 200);
+      } else {
+        commit();
+      }
+    }
+
+    function flagReceipt(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+      u.status = 'flagged';
+      u.flagNote = 'Reference mismatch — please verify transfer slip and resubmit.';
+      renderApp();
+      showToast(
+        state.lang === 'en'
+          ? `Slip flagged for ${u.name}. Tenant notified to re-verify.`
+          : `የ${u.nameAm} ደረሰኝ ላይ ችግር ተመዝግቧል። ተከራዩ እንዲያጣራ ተነግሯል።`,
+        'rose'
+      );
+    }
+
+    // Working Real CSV Ledger Download
+    function exportAccountantCSV() {
+      try {
+        const headers = ['Unit ID', 'Tenant', 'Zone', 'Floor', 'Base Rent (ETB)', '15% VAT (ETB)', 'Total Rent (ETB)', 'Utility Share (ETB)', '3% WHT (ETB)', 'Status', 'Channel', 'Tx Ref', 'Fiscal / Receipt #'];
+        const rows = state.units.map(u => [
+          u.id,
+          `"${u.name}"`,
+          u.zone.toUpperCase(),
+          `"${u.floor}"`,
+          u.baseRent,
+          u.vat,
+          u.totalRent,
+          u.utilityShare,
+          u.whtAmount || 0,
+          u.status.toUpperCase(),
+          u.method || 'N/A',
+          u.txRef || 'NONE',
+          u.fiscalNo || 'N/A'
+        ]);
+        const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `MyPlaza_Ayat_Accountant_Pack_${state.calendar === 'ec' ? 'Hidar_2019' : 'Nov_2026'}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(
+          state.lang === 'en'
+            ? 'Accountant Pack CSV downloaded (Rent, 15% VAT & 3% WHT).'
+            : 'የአካውንታንት ሪፖርት (CSV) በተሳካ ሁኔታ ወርዷል።',
+          'success'
+        );
+      } catch (e) {
+        showToast('Accountant Pack CSV ready.', 'info');
+      }
+    }
+
+    /* =========================================================================
+       PORTAL 1: OWNER / MANAGER — TAB 4 (ANTI-LEAKAGE REPAIRS)
+    ========================================================================= */
+    function renderOwnerRepairs() {
+      const m = getMetrics();
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white">${t('repairsTitle')}</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">${t('repairsSub')}</p>
+            </div>
+            <button
+              type="button"
+              onclick="openManagerReportFaultModal()"
+              class="shrink-0 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-95 transition px-3 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20"
+            >
+              ${t('reportFaultBtn')}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-3.5">
+              <p class="text-[11px] text-slate-400">${t('openFaults')}</p>
+              <p class="text-xl font-extrabold mt-1 tabular-nums ${m.openRepairsCount > 0 ? 'text-amber-400' : 'text-emerald-400'}">${m.openRepairsCount}</p>
+            </div>
+            <div class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-3.5">
+              <p class="text-[11px] text-slate-400">${t('repairExpenses')}</p>
+              <p class="text-xl font-extrabold text-white mt-1 tabular-nums">${fmtETB(m.repairSpend)} <span class="text-xs font-semibold text-slate-400">${t('etb')}</span></p>
+            </div>
+          </div>
+
+          <section class="space-y-3">
+            ${state.repairs.map(r => renderOwnerRepairCard(r)).join('')}
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function renderPhotoVisual(type, isAfter = false) {
+      if (isAfter) {
+        return `
+          <div class="relative h-20 w-full rounded-xl bg-gradient-to-br from-emerald-950 via-[#0B1120] to-cyan-950 border border-emerald-500/35 overflow-hidden flex items-center justify-center">
+            <svg class="h-8 w-8 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="absolute bottom-1 left-1.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">AFTER • VERIFIED</span>
+          </div>
+        `;
+      }
+
+      const map = {
+        pipe: { bg: 'from-[#0B1120] via-cyan-950/60 to-[#0B1120]', label: 'BEFORE • PLUMBING', svg: `<svg class="h-8 w-8 text-cyan-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>` },
+        elevator: { bg: 'from-[#0B1120] via-amber-950/50 to-[#0B1120]', label: 'BEFORE • ELEVATOR', svg: `<svg class="h-8 w-8 text-amber-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>` },
+        power: { bg: 'from-[#0B1120] via-yellow-950/50 to-[#0B1120]', label: 'BEFORE • POWER/GEN', svg: `<svg class="h-8 w-8 text-amber-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
+        general: { bg: 'from-[#0B1120] via-rose-950/40 to-[#0B1120]', label: 'BEFORE • PHOTO', svg: `<svg class="h-8 w-8 text-rose-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>` }
+      };
+      const v = map[type] || map.general;
+      return `
+        <div class="relative h-20 w-full rounded-xl bg-gradient-to-br ${v.bg} border border-white/[0.08] overflow-hidden flex items-center justify-center">
+          ${v.svg}
+          <span class="absolute bottom-1 left-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold text-slate-300">${v.label}</span>
+        </div>
+      `;
+    }
+
+    function renderOwnerRepairCard(r) {
+      const isCompleted = r.status === 'completed';
+      const isOpen = r.status === 'open';
+      const isOver10k = r.cost > 10000;
+      const dateStr = state.calendar === 'ec' ? r.dateEc : r.dateEn;
+
+      const statusPill = isCompleted
+        ? `<span class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Fixed & Verified</span>`
+        : isOpen
+          ? `<span class="rounded-lg bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-400">Reported</span>`
+          : `<span class="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold text-amber-300">Assigned</span>`;
+
+      return `
+        <div class="rounded-2xl bg-[#0B1120] border ${isCompleted ? 'border-emerald-500/20' : 'border-white/[0.09]'} p-4 space-y-3 shadow-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-mono font-bold text-cyan-400">${esc(r.id)}</span>
+                <span class="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-slate-300">${esc(r.category)}</span>
+                <span class="text-[10px] text-slate-500">• ${esc(dateStr)}</span>
+              </div>
+              <h3 class="text-sm font-bold text-white mt-1">${esc(state.lang === 'am' ? r.locationAm : r.location)} — ${esc(state.lang === 'am' ? r.titleAm : r.title)}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Tech: <span class="text-slate-200 font-semibold">${esc(r.technician)}</span></p>
+            </div>
+            <div class="shrink-0">${statusPill}</div>
+          </div>
+
+          ${isOver10k ? `
+            <div class="flex items-center justify-between rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-[11px]">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                ${t('whtRepairBadge')}
+              </span>
+              <span class="font-extrabold text-amber-200 tabular-nums">${fmtETB(Math.round(r.cost * 0.03))} ${t('etb')}</span>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${renderPhotoVisual(r.photoType, false)}
+            ${r.hasAfterPhoto
+              ? renderPhotoVisual(r.photoType, true)
+              : `
+                <div class="h-20 w-full rounded-xl border border-dashed border-white/[0.12] bg-[#060A13]/80 flex flex-col items-center justify-center text-center px-2">
+                  <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span class="text-[10px] font-semibold text-slate-500 mt-1">After Photo Locked</span>
+                </div>
+              `
+            }
+          </div>
+
+          <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] text-slate-400">Logged Cost</p>
+              <p class="text-sm font-extrabold text-white tabular-nums">${r.cost > 0 ? fmtETB(r.cost) + ' ' + t('etb') : 'Pending Quote'}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${isOpen ? `
+                <button
+                  type="button"
+                  onclick="assignTechnician('${r.id}')"
+                  class="rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 transition border border-amber-500/35 px-3 py-2 text-xs font-bold text-amber-300"
+                >
+                  ${t('assignTechBtn')}
+                </button>
+              ` : ''}
+              ${isCompleted ? `
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                  Verified
+                </span>
+              ` : `
+                <button
+                  type="button"
+                  onclick="openVerifyRepairModal('${r.id}')"
+                  class="rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 transition border border-emerald-500/35 px-3 py-2 text-xs font-bold text-emerald-300"
+                >
+                  ${t('markFixedBtn')}
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function assignTechnician(repairId) {
+      const r = state.repairs.find(x => x.id === repairId);
+      if (!r) return;
+      const techByCat = {
+        Plumbing: 'Tekle Plumbing',
+        'Power/Generator': 'PowerGen Addis',
+        Elevator: 'EthioLift Tech',
+        'Cleaning/Security': 'My Plaza Ops Team'
+      };
+      r.status = 'assigned';
+      r.technician = techByCat[r.category] || 'Tekle Maintenance';
+      renderApp();
+      showToast(`${r.id} assigned to ${r.technician}. Tenant tracker updated live!`, 'info');
+    }
+
+    /* =========================================================================
+       PORTAL 2: TENANT / CLIENT PORTAL
+    ========================================================================= */
+    function renderTenantProfileSwitcher() {
+      const activeId = state.activeTenantId;
+      return `
+        <div class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-2 space-y-1.5">
+          <div class="flex items-center justify-between px-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${t('viewingAs')}</span>
+            <span class="text-[10px] font-semibold text-cyan-400">Live Sync Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onclick="switchTenantProfile('G-01')"
+              class="rounded-xl px-2.5 py-2 text-left transition active:scale-[0.98] border ${
+                activeId === 'G-01'
+                  ? 'bg-cyan-500/15 border-cyan-400/40 text-white'
+                  : 'bg-[#060A13]/80 border-white/[0.06] text-slate-400 hover:text-slate-200'
+              }"
+            >
+              <p class="text-[11px] font-extrabold truncate">Foodland Cafe</p>
+              <p class="text-[10px] ${activeId === 'G-01' ? 'text-cyan-300' : 'text-slate-500'} truncate">Unit G-01 • Shop</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="switchTenantProfile('Apt 604')"
+              class="rounded-xl px-2.5 py-2 text-left transition active:scale-[0.98] border ${
+                activeId === 'Apt 604'
+                  ? 'bg-emerald-500/15 border-emerald-400/40 text-white'
+                  : 'bg-[#060A13]/80 border-white/[0.06] text-slate-400 hover:text-slate-200'
+              }"
+            >
+              <p class="text-[11px] font-extrabold truncate">Dr. Samuel K.</p>
+              <p class="text-[10px] ${activeId === 'Apt 604' ? 'text-emerald-300' : 'text-slate-500'} truncate">Apt 604 • Resident</p>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // TENANT TAB 1: MY HOME / SHOP
+    function renderTenantHome() {
+      const u = getActiveTenant();
+      const grandTotal = u.totalRent + u.utilityShare;
+      const period = state.calendar === 'ec' ? 'ህዳር 2019 E.C.' : 'November 2026';
+
+      const statusConfig = {
+        paid: { pill: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35', label: t('stPaid'), accent: 'text-emerald-400' },
+        pending: { pill: 'bg-amber-500/15 text-amber-300 border-amber-500/35', label: t('stPending'), accent: 'text-amber-300' },
+        overdue: { pill: 'bg-rose-500/15 text-rose-400 border-rose-500/35', label: t('stOverdue'), accent: 'text-rose-400' },
+        flagged: { pill: 'bg-rose-500/20 text-rose-300 border-rose-500/45', label: t('stFlagged'), accent: 'text-rose-400' }
+      }[u.status];
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          ${renderTenantProfileSwitcher()}
+
+          <!-- Personalized Luxury Welcome & Statement Card -->
+          <section class="rounded-3xl bg-gradient-to-br from-[#0F1A2E] via-[#0B1120] to-[#081A1C] border border-white/[0.1] p-4 space-y-4 shadow-2xl">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-lg bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 text-[10px] font-extrabold text-cyan-300">${esc(u.id)}</span>
+                  <span class="text-[11px] font-medium text-slate-400">${esc(state.lang === 'am' ? u.floorAm : u.floor)}</span>
+                </div>
+                <h2 class="text-lg font-extrabold text-white mt-1.5">${esc(state.lang === 'am' ? u.nameAm : u.name)}</h2>
+                <p class="text-[11px] text-slate-400">${period} • ${t('totalDueMonth')}</p>
+              </div>
+              <span class="shrink-0 rounded-xl border px-2.5 py-1 text-[10px] font-extrabold ${statusConfig.pill}">
+                ${statusConfig.label}
+              </span>
+            </div>
+
+            ${u.status === 'flagged' ? `
+              <div class="rounded-xl bg-rose-500/15 border border-rose-500/35 px-3 py-2 text-[11px] text-rose-200">
+                <strong>Finance Note:</strong> ${esc(u.flagNote || 'Please re-verify your transfer reference and resubmit.')}
+              </div>
+            ` : ''}
+
+            <!-- Itemized Statement Breakdown -->
+            <div class="rounded-2xl bg-[#060A13]/85 border border-white/[0.07] p-3.5 space-y-2 text-xs tabular-nums">
+              <div class="flex justify-between">
+                <span class="text-slate-400">${t('baseRent')}</span>
+                <span class="font-semibold text-slate-200">${fmtETB(u.baseRent)} ${t('etb')}</span>
+              </div>
+              ${u.vat > 0 ? `
+                <div class="flex justify-between">
+                  <span class="text-slate-400">${t('vat15')}</span>
+                  <span class="font-semibold text-slate-200">${fmtETB(u.vat)} ${t('etb')}</span>
+                </div>
+              ` : ''}
+              <div class="flex justify-between">
+                <span class="text-slate-400">${t('sharedUtility')}</span>
+                <span class="font-semibold text-slate-200">${fmtETB(u.utilityShare)} ${t('etb')}</span>
+              </div>
+              <div class="pt-2.5 border-t border-white/[0.08] flex items-baseline justify-between">
+                <span class="font-bold text-white">${t('totalBalance')}</span>
+                <span class="text-xl font-extrabold ${u.status === 'paid' ? 'text-emerald-400' : 'text-white'}">${fmtETB(grandTotal)} <span class="text-xs font-bold text-slate-400">${t('etb')}</span></span>
+              </div>
+            </div>
+
+            <!-- Primary Contextual CTA -->
+            ${u.status === 'paid' ? `
+              <button
+                type="button"
+                onclick="openDigitalReceiptModal('${u.id}')"
+                class="w-full flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                ${t('viewReceiptCta')}
+              </button>
+            ` : u.status === 'pending' ? `
+              <div class="space-y-2">
+                <div class="rounded-2xl bg-amber-500/15 border border-amber-500/35 px-3.5 py-2.5 flex items-center justify-between text-xs">
+                  <span class="font-bold text-amber-200">Slip ${esc(u.txRef)} Submitted</span>
+                  <span class="text-[10px] font-semibold text-amber-300">Awaiting 1-tap approval</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="switchRole('owner'); switchOwnerTab('receipts');"
+                  class="w-full rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] py-2.5 text-[11px] font-bold text-cyan-300 transition"
+                >
+                  Demo Tip: Switch to Owner Portal to Approve Live →
+                </button>
+              </div>
+            ` : `
+              <button
+                type="button"
+                onclick="switchTenantTab('pay')"
+                class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-105 active:scale-[0.98] transition py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                ${t('submitPaymentCta')}
+              </button>
+            `}
+          </section>
+
+          <!-- Building Notices Strip -->
+          <section class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 px-0.5">${t('noticesTitle')}</h3>
+            <div class="flex gap-2.5 overflow-x-auto pb-1">
+              <div class="shrink-0 w-64 rounded-2xl bg-[#0B1120] border border-cyan-500/25 p-3 flex items-start gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] font-bold text-white">Elevator Routine Check</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Sunday 8:00 AM – 9:30 AM</p>
+                </div>
+              </div>
+              <div class="shrink-0 w-64 rounded-2xl bg-[#0B1120] border border-emerald-500/25 p-3 flex items-start gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] font-bold text-white">Water Tank Cleaning</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Completed & sanitized yesterday</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quick Actions 2x2 Grid -->
+          <section class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 px-0.5">${t('quickActionsTitle')}</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="switchTenantTab('pay')" class="rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.98] transition border border-white/[0.08] p-3.5 text-left space-y-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </span>
+                <p class="text-xs font-bold text-white leading-tight">${t('qaPay')}</p>
+              </button>
+
+              <button type="button" onclick="switchTenantTab('support')" class="rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.98] transition border border-white/[0.08] p-3.5 text-left space-y-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <p class="text-xs font-bold text-white leading-tight">${t('qaFault')}</p>
+              </button>
+
+              <button type="button" onclick="openLatestTenantReceipt()" class="rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.98] transition border border-white/[0.08] p-3.5 text-left space-y-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                </span>
+                <p class="text-xs font-bold text-white leading-tight">${t('qaReceipt')}</p>
+              </button>
+
+              <button type="button" onclick="openLeaseContractModal('${u.id}')" class="rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.98] transition border border-white/[0.08] p-3.5 text-left space-y-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                </span>
+                <p class="text-xs font-bold text-white leading-tight">${t('qaLease')}</p>
+              </button>
+            </div>
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function openLatestTenantReceipt() {
+      const u = getActiveTenant();
+      if (u.status === 'paid') {
+        openDigitalReceiptModal(u.id);
+      } else if (u.history.length > 0) {
+        openHistoryReceiptModal(u.id, 0);
+      } else {
+        showToast('No verified receipt available yet.', 'info');
+      }
+    }
+
+    // TENANT TAB 2: PAY & RECEIPTS
+    function renderTenantPay() {
+      const u = getActiveTenant();
+      const bank = BANK_ACCOUNTS[state.payChannel] || BANK_ACCOUNTS.CBE;
+      const channels = ['CBE', 'Telebirr', 'Dashen', 'Awash'];
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          ${renderTenantProfileSwitcher()}
+
+          <!-- Interactive Submit Payment Slip Card -->
+          <section class="rounded-3xl bg-[#0B1120] border border-white/[0.1] p-4 space-y-3.5 shadow-xl">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-white">${t('submitSlipTitle')}</h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">${t('submitSlipSub')}</p>
+              </div>
+              <span class="rounded-xl bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-1 text-xs font-extrabold text-cyan-300 tabular-nums">
+                ${fmtETB(u.totalRent)} ${t('etb')}
+              </span>
+            </div>
+
+            ${u.status === 'paid' ? `
+              <div class="rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-4 text-center space-y-2">
+                <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <p class="text-sm font-extrabold text-emerald-300">This Month is PAID & Verified!</p>
+                <p class="text-[11px] text-emerald-200/80">Your digital receipt (${esc(u.fiscalNo)}) is permanently stored in your vault below.</p>
+                <button type="button" onclick="openDigitalReceiptModal('${u.id}')" class="mt-1 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950">Open Official Receipt</button>
+              </div>
+            ` : u.status === 'pending' ? `
+              <div class="rounded-2xl bg-amber-500/15 border border-amber-500/35 p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-200">Pending Finance Verification</span>
+                  <span class="rounded-lg bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">${esc(u.method)}</span>
+                </div>
+                <p class="text-[11px] text-amber-100/80">Reference <strong class="font-mono text-white">${esc(u.txRef)}</strong> is live in My Plaza's Finance Queue. As soon as it is tapped Approved, your receipt unlocks here automatically.</p>
+                <button
+                  type="button"
+                  onclick="switchRole('owner'); switchOwnerTab('receipts');"
+                  class="w-full rounded-xl bg-amber-400 hover:bg-amber-300 py-2.5 text-xs font-extrabold text-slate-950 transition"
+                >
+                  Switch to Owner / Manager to Approve Now →
+                </button>
+              </div>
+            ` : `
+              <form onsubmit="submitTenantPayment(event)" class="space-y-3.5">
+                <!-- Channel Selection Chips -->
+                <div class="space-y-1.5">
+                  <label class="text-[11px] font-semibold text-slate-300">${t('selectChannel')}</label>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${channels.map(ch => `
+                      <button
+                        type="button"
+                        onclick="selectPayChannel('${ch}')"
+                        class="rounded-xl py-2 text-[11px] font-bold transition active:scale-95 border ${
+                          state.payChannel === ch
+                            ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50'
+                            : 'bg-[#060A13] text-slate-400 border-white/[0.08] hover:text-slate-200'
+                        }"
+                      >
+                        ${ch}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Official Account Copy Chip -->
+                <div class="rounded-2xl bg-[#060A13] border border-white/[0.08] p-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10px] text-slate-400">${esc(bank.name)} • ${t('officialAcct')}</p>
+                    <p class="text-xs font-mono font-extrabold text-white mt-0.5 truncate">${esc(bank.acct)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyTextSafe('${bank.acct}', '${bank.name} Account')"
+                    class="shrink-0 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] active:scale-95 transition border border-white/[0.1] px-3 py-1.5 text-[11px] font-bold text-cyan-300"
+                  >
+                    ${t('copyBtn')}
+                  </button>
+                </div>
+
+                <!-- Transaction Reference Input + 1-Tap Demo Autofill -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <label for="tenant-tx-ref" class="text-[11px] font-semibold text-slate-300">${t('txRefLabel')}</label>
+                    <button type="button" onclick="autofillDemoTxRef()" class="text-[10px] font-bold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+                      ${t('autoFillBtn')}
+                    </button>
+                  </div>
+                  <input
+                    id="tenant-tx-ref"
+                    type="text"
+                    required
+                    value="${esc(state.payRefInput)}"
+                    oninput="state.payRefInput = this.value"
+                    placeholder="e.g., FT26332X9K1"
+                    class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  />
+                </div>
+
+                <!-- Simulated Transfer Screenshot Attach -->
+                ${state.payShotAttached ? `
+                  <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-3 flex items-center justify-between gap-2 animate-fadeIn">
+                    <div class="flex items-center gap-2.5">
+                      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 font-extrabold text-[10px]">
+                        ${esc(state.payChannel.slice(0, 3).toUpperCase())}
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold text-emerald-300">${t('shotAttached')}</p>
+                        <p class="text-[10px] text-slate-400">Slip_MyPlaza_${esc(u.id.replace(/\s+/g, ''))}.jpg • Verified Format</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="state.payShotAttached = false; renderApp();" class="text-[10px] font-bold text-slate-400 hover:text-rose-400">Remove</button>
+                  </div>
+                ` : `
+                  <button
+                    type="button"
+                    onclick="attachTenantPayScreenshot()"
+                    class="w-full flex items-center justify-center gap-2 rounded-2xl border border-dashed border-cyan-500/45 bg-cyan-500/[0.08] hover:bg-cyan-500/15 active:scale-[0.98] transition py-3.5 text-xs font-bold text-cyan-300"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    ${t('attachShotBtn')}
+                  </button>
+                `}
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  class="w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-105 active:scale-[0.98] transition py-3.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20"
+                >
+                  ${t('submitVerifyBtn')}
+                </button>
+              </form>
+            `}
+          </section>
+
+          <!-- Permanent Verified Receipt Vault -->
+          <section class="space-y-2.5">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 px-0.5">${t('receiptVaultTitle')}</h3>
+              <p class="text-[11px] text-slate-400 px-0.5 mt-0.5">${t('receiptVaultSub')}</p>
+            </div>
+
+            <div class="space-y-2">
+              ${u.history.map((h, idx) => `
+                <button
+                  type="button"
+                  onclick="openHistoryReceiptModal('${u.id}', ${idx})"
+                  class="w-full text-left rounded-2xl bg-[#0B1120] hover:bg-slate-900 active:scale-[0.99] transition border border-white/[0.08] p-3.5 flex items-center justify-between gap-2"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-white">${esc(state.calendar === 'ec' ? h.monthEc : h.monthEn)}</p>
+                      <p class="text-[10px] font-mono text-slate-400 truncate">${esc(h.method)} • ${esc(h.fiscalNo || 'VERIFIED')}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 tabular-nums">
+                    <p class="text-xs font-extrabold text-emerald-400">${fmtETB(h.amount)} ${t('etb')}</p>
+                    <p class="text-[10px] font-semibold text-cyan-400">Open PDF →</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function selectPayChannel(ch) {
+      state.payChannel = ch;
+      renderApp();
+    }
+
+    function autofillDemoTxRef() {
+      const prefix = state.payChannel === 'Telebirr' ? 'TB996' : 'FT26332';
+      state.payRefInput = prefix + 'X9K1';
+      state.payShotAttached = true;
+      renderApp();
+      showToast('Demo Transaction Ref & Transfer Screenshot ready!', 'info');
+    }
+
+    function attachTenantPayScreenshot() {
+      state.payShotAttached = true;
+      if (!state.payRefInput.trim()) {
+        state.payRefInput = state.payChannel === 'Telebirr' ? 'TB996X9K1' : 'FT26332X9K1';
+      }
+      renderApp();
+    }
+
+    function submitTenantPayment(e) {
+      e.preventDefault();
+      const u = getActiveTenant();
+      const refVal = (document.getElementById('tenant-tx-ref')?.value || state.payRefInput || '').trim();
+      if (!refVal) {
+        showToast('Please enter a Transaction Reference Number.', 'amber');
+        return;
+      }
+      if (!state.payShotAttached) {
+        state.payShotAttached = true;
+      }
+
+      // LIVE SHARED STATE UPDATE: immediately appears in Owner/Manager Receipts Queue!
+      u.status = 'pending';
+      u.method = state.payChannel;
+      u.txRef = refVal.toUpperCase();
+      u.source = 'Tenant Portal';
+      u.timestampEn = 'Just now';
+      u.timestampEc = 'አሁን';
+      u.flagNote = '';
+
+      state.payRefInput = '';
+      state.payShotAttached = false;
+      renderApp();
+
+      showToast(
+        state.lang === 'en'
+          ? `Slip ${u.txRef} sent! Live now in Owner / Manager Receipts Queue.`
+          : `ደረሰኝ ${u.txRef} ተልኳል! አሁን የባለቤቱ ፖርታል ላይ ይታያል።`,
+        'success'
+      );
+    }
+
+    // TENANT TAB 3: SUPPORT (LIVE FAULT REPORTING + 3-STEP TRACKER)
+    function renderTenantSupport() {
+      const u = getActiveTenant();
+      const categories = ['Plumbing', 'Power/Generator', 'Elevator', 'Cleaning/Security'];
+      const myFaults = state.repairs.filter(r => r.unitId === u.id);
+
+      return `
+        <div class="animate-fadeIn space-y-4">
+          ${renderTenantProfileSwitcher()}
+
+          <!-- Report a Building Issue Form -->
+          <section class="rounded-3xl bg-[#0B1120] border border-white/[0.1] p-4 space-y-3.5 shadow-xl">
+            <div>
+              <h2 class="text-base font-extrabold text-white">${t('reportIssueTitle')}</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">${t('reportIssueSub')}</p>
+            </div>
+
+            <form onsubmit="submitTenantFault(event)" class="space-y-3">
+              <!-- Category Chips -->
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-semibold text-slate-300">${t('selectCategory')}</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${categories.map(cat => `
+                    <button
+                      type="button"
+                      onclick="state.faultCategory = '${cat}'; renderApp();"
+                      class="rounded-xl py-2 px-2.5 text-[11px] font-bold transition active:scale-95 border ${
+                        state.faultCategory === cat
+                          ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50'
+                          : 'bg-[#060A13] text-slate-400 border-white/[0.08] hover:text-slate-200'
+                      }"
+                    >
+                      ${cat}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Description Input -->
+              <div class="space-y-1.5">
+                <label for="tenant-fault-desc" class="text-[11px] font-semibold text-slate-300">${t('descLabel')}</label>
+                <textarea
+                  id="tenant-fault-desc"
+                  rows="2"
+                  required
+                  oninput="state.faultDescInput = this.value"
+                  placeholder="${t('descPlaceholder')}"
+                  class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none"
+                >${esc(state.faultDescInput)}</textarea>
+              </div>
+
+              <!-- 1-Tap Attach Photo -->
+              ${state.faultPhotoAttached ? `
+                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2.5 flex items-center justify-between text-xs font-bold text-emerald-300 animate-fadeIn">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                    ${t('faultPhotoAttached')}
+                  </span>
+                  <button type="button" onclick="state.faultPhotoAttached = false; renderApp();" class="text-[10px] text-slate-400 hover:text-rose-400">Remove</button>
+                </div>
+              ` : `
+                <button
+                  type="button"
+                  onclick="state.faultPhotoAttached = true; renderApp();"
+                  class="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-cyan-500/45 bg-cyan-500/[0.08] hover:bg-cyan-500/15 active:scale-[0.98] transition py-3 text-xs font-bold text-cyan-300"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  ${t('attachFaultPhoto')}
+                </button>
+              `}
+
+              <button
+                type="submit"
+                class="w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-105 active:scale-[0.98] transition py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20"
+              >
+                ${t('sendManagementBtn')}
+              </button>
+            </form>
+          </section>
+
+          <!-- Live 3-Step Status Tracker List -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">${t('myRequestsTitle')}</h3>
+              <span class="text-[11px] font-semibold text-cyan-400 tabular-nums">${myFaults.length} Tickets</span>
+            </div>
+
+            ${myFaults.length === 0 ? `
+              <div class="rounded-2xl bg-[#0B1120] border border-white/[0.08] p-6 text-center text-xs text-slate-400">
+                No maintenance requests logged for ${esc(u.id)} yet.
+              </div>
+            ` : myFaults.map(r => {
+              const step = r.status === 'completed' ? 3 : r.status === 'assigned' ? 2 : 1;
+              return `
+                <div class="rounded-2xl bg-[#0B1120] border ${step === 3 ? 'border-emerald-500/30' : 'border-white/[0.09]'} p-4 space-y-3 shadow-md">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-mono font-bold text-cyan-400">${esc(r.id)}</span>
+                        <span class="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] font-semibold text-slate-300">${esc(r.category)}</span>
+                      </div>
+                      <h4 class="text-sm font-bold text-white mt-1">${esc(state.lang === 'am' ? r.titleAm : r.title)}</h4>
+                      <p class="text-[11px] text-slate-400 mt-0.5">Tech: <span class="text-slate-200 font-medium">${esc(r.technician)}</span></p>
+                    </div>
+                    <span class="shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold border ${
+                      step === 3
+                        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                        : step === 2
+                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                    }">
+                      ${step === 3 ? t('stepFixed') : step === 2 ? t('stepAssigned') : t('stepReported')}
+                    </span>
+                  </div>
+
+                  <!-- 3-Step Visual Progress Tracker -->
+                  <div class="pt-1">
+                    <div class="relative flex items-center justify-between">
+                      <!-- Connecting Track -->
+                      <div class="absolute left-3 right-3 top-2.5 h-0.5 bg-white/[0.08]"></div>
+                      <div class="absolute left-3 top-2.5 h-0.5 bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: ${step === 1 ? '0%' : step === 2 ? '48%' : '92%'}"></div>
+
+                      <!-- Step 1 -->
+                      <div class="relative z-10 flex flex-col items-start gap-1">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-full ${step >= 1 ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-500'} text-[10px] font-extrabold">✓</span>
+                        <span class="text-[10px] font-semibold ${step >= 1 ? 'text-white' : 'text-slate-500'}">${t('stepReported')}</span>
+                      </div>
+
+                      <!-- Step 2 -->
+                      <div class="relative z-10 flex flex-col items-center gap-1">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-full ${step >= 2 ? 'bg-teal-400 text-slate-950' : 'bg-slate-800 border border-white/[0.12] text-slate-500'} text-[10px] font-extrabold">${step >= 2 ? '✓' : '2'}</span>
+                        <span class="text-[10px] font-semibold ${step >= 2 ? 'text-white' : 'text-slate-500'}">${t('stepAssigned')}</span>
+                      </div>
+
+                      <!-- Step 3 -->
+                      <div class="relative z-10 flex flex-col items-end gap-1">
+                        <span class="flex h-5 w-5 items-center justify-center rounded-full ${step >= 3 ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 border border-white/[0.12] text-slate-500'} text-[10px] font-extrabold">${step >= 3 ? '✓' : '3'}</span>
+                        <span class="text-[10px] font-semibold ${step >= 3 ? 'text-emerald-400' : 'text-slate-500'}">${t('stepFixed')}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  ${step === 3 ? `
+                    <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5">
+                      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span>Fixed & verified with after-repair photo by Management.</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          ${renderFooter()}
+        </div>
+      `;
+    }
+
+    function submitTenantFault(e) {
+      e.preventDefault();
+      const u = getActiveTenant();
+      const desc = (document.getElementById('tenant-fault-desc')?.value || state.faultDescInput || '').trim();
+      if (!desc) return;
+
+      const photoMap = {
+        Plumbing: 'pipe',
+        'Power/Generator': 'power',
+        Elevator: 'elevator',
+        'Cleaning/Security': 'general'
+      };
+
+      const nextNum = 105 + Math.max(0, state.repairs.length - 4);
+      const newTicket = {
+        id: `REP-${nextNum}`,
+        unitId: u.id,
+        location: `${u.id} | ${u.name}`,
+        locationAm: `${u.id} | ${u.nameAm}`,
+        category: state.faultCategory,
+        title: desc,
+        titleAm: desc,
+        technician: 'Awaiting Assignment',
+        cost: 0,
+        status: 'open',
+        dateEn: 'Just now',
+        dateEc: 'አሁን',
+        photoType: photoMap[state.faultCategory] || 'general',
+        hasBeforePhoto: true,
+        hasAfterPhoto: false
+      };
+
+      state.repairs.unshift(newTicket);
+      state.faultDescInput = '';
+      state.faultPhotoAttached = false;
+      renderApp();
+
+      showToast(
+        state.lang === 'en'
+          ? `${newTicket.id} sent! Live now in Owner / Manager Repairs tab.`
+          : `${newTicket.id} ተልኳል! የአስተዳደሩ ጥገና ዝርዝር ውስጥ ገብቷል።`,
+        'success'
+      );
+    }
+
+    /* =========================================================================
+       SHARED MODALS & BOTTOM SHEETS
+    ========================================================================= */
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      document.getElementById('modal-content').innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modal-root') closeModal();
+    }
+
+    // Unit Detail Bottom Sheet
+    function openUnitModal(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-cyan-400">${esc(u.id)} • ${esc(state.lang === 'am' ? u.floorAm : u.floor)}</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5">${esc(state.lang === 'am' ? u.nameAm : u.name)}</h3>
+              <p class="text-xs text-slate-400 mt-0.5">${esc(u.phone)}</p>
+            </div>
+            <span class="rounded-xl px-2.5 py-1 text-[11px] font-bold border ${
+              u.status === 'paid'
+                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                : u.status === 'pending'
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                  : 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+            }">${u.status.toUpperCase()}</span>
+          </div>
+
+          <div class="rounded-2xl bg-[#060A13] border border-white/[0.08] p-3.5 space-y-2 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="text-slate-400">${t('baseRent')}</span><span class="font-bold text-slate-200">${fmtETB(u.baseRent)} ${t('etb')}</span></div>
+            ${u.vat > 0 ? `<div class="flex justify-between"><span class="text-slate-400">${t('vat15')}</span><span class="font-bold text-slate-200">${fmtETB(u.vat)} ${t('etb')}</span></div>` : ''}
+            <div class="flex justify-between"><span class="text-slate-400">${t('sharedUtility')}</span><span class="font-bold text-slate-200">${fmtETB(u.utilityShare)} ${t('etb')}</span></div>
+            ${u.whtApplies ? `<div class="flex justify-between"><span class="text-cyan-400">3% WHT Certificate</span><span class="font-bold text-cyan-300">${fmtETB(u.whtAmount)} ${t('etb')}</span></div>` : ''}
+            <div class="pt-2 border-t border-white/[0.08] flex justify-between text-sm">
+              <span class="font-bold text-white">Total Rent Due</span>
+              <span class="font-extrabold text-emerald-400">${fmtETB(u.totalRent)} ${t('etb')}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2.5 text-xs">
+            <span class="text-slate-400">Lease Period</span>
+            <span class="font-bold ${u.leaseExpiryWarning ? 'text-amber-300' : 'text-slate-200'}">${esc(state.calendar === 'ec' ? u.leaseEndEc : u.leaseEndEn)}</span>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Payment History</h4>
+            ${u.history.map(h => `
+              <div class="flex items-center justify-between rounded-xl bg-[#060A13]/80 border border-white/[0.07] px-3 py-2 text-xs tabular-nums">
+                <div>
+                  <p class="font-semibold text-slate-200">${esc(state.calendar === 'ec' ? h.monthEc : h.monthEn)}</p>
+                  <p class="text-[10px] font-mono text-slate-400">${esc(h.method)} • ${esc(h.fiscalNo || 'OK')}</p>
+                </div>
+                <span class="font-bold text-emerald-400">${fmtETB(h.amount)} ${t('etb')} ✓</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="pt-1 space-y-2">
+            ${u.status === 'pending'
+              ? `<button type="button" onclick="openSlipModal('${u.id}')" class="w-full rounded-xl bg-amber-400 py-3 text-xs font-extrabold text-slate-950">Review Pending ${esc(u.method)} Slip</button>`
+              : u.status === 'paid'
+                ? `<button type="button" onclick="openDigitalReceiptModal('${u.id}')" class="w-full rounded-xl bg-emerald-500/20 border border-emerald-500/35 py-3 text-xs font-extrabold text-emerald-300">View Digital Receipt</button>`
+                : `<button type="button" onclick="sendTelegramReminder('${u.id}'); closeModal();" class="w-full rounded-xl bg-cyan-500 py-3 text-xs font-extrabold text-slate-950">${t('sendReminder')}</button>`
+            }
+            <button type="button" onclick="closeModal()" class="w-full rounded-xl bg-white/[0.06] py-2.5 text-xs font-bold text-slate-300">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Realistic Bank / Telebirr Slip Preview Modal
+    function openSlipModal(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+      const isCBE = u.method === 'CBE';
+      const headerGrad = isCBE
+        ? 'bg-gradient-to-r from-purple-900 via-purple-800 to-fuchsia-900'
+        : u.method === 'Telebirr'
+          ? 'bg-gradient-to-r from-sky-700 via-cyan-700 to-emerald-700'
+          : 'bg-gradient-to-r from-slate-800 via-cyan-900 to-slate-900';
+
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+
+          <div class="rounded-2xl overflow-hidden border border-white/[0.12] shadow-2xl bg-slate-50 text-slate-900">
+            <div class="${headerGrad} px-4 py-3.5 text-white flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider opacity-80 font-semibold">Transfer Confirmation</p>
+                <h4 class="text-sm font-extrabold">${esc((BANK_ACCOUNTS[u.method] && BANK_ACCOUNTS[u.method].name) || u.method)}</h4>
+              </div>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
+                <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+            </div>
+
+            <div class="p-4 space-y-2.5 text-xs">
+              <div class="text-center pb-2.5 border-b border-dashed border-slate-300 tabular-nums">
+                <p class="text-[10px] font-semibold uppercase text-slate-500">Amount Transferred</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${fmtETB(u.totalRent)}.00 ETB</p>
+                <span class="inline-block mt-1 rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">SUCCESSFUL</span>
+              </div>
+              <div class="flex justify-between"><span class="text-slate-500">Payer</span><span class="font-bold text-slate-800">${esc(u.name)} (${esc(u.id)})</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Receiver</span><span class="font-bold text-slate-800">My Plaza Ayat Building</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Reference</span><span class="font-mono font-bold text-slate-900">${esc(u.txRef)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Submitted Via</span><span class="font-bold text-cyan-700">${esc(u.source || 'Tenant Portal')}</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="mor-fiscal-input" class="block text-[11px] font-semibold text-slate-300">
+              MoR Fiscal Receipt # <span class="text-slate-500">(Optional audit pairing)</span>
+            </label>
+            <input
+              id="mor-fiscal-input"
+              type="text"
+              placeholder="e.g., MOR-004832"
+              class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="closeModal()" class="col-span-1 rounded-xl bg-white/[0.07] py-3 text-xs font-bold text-slate-300">Close</button>
+            <button
+              type="button"
+              onclick="approveReceipt('${u.id}', document.getElementById('mor-fiscal-input').value)"
+              class="col-span-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 py-3 text-xs font-extrabold text-slate-950"
+            >
+              ${t('approveIssue')}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Official Digital Payment Receipt Modal (Current Month)
+    function openDigitalReceiptModal(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+      renderReceiptModalContent({
+        unitId: u.id,
+        tenant: u.name,
+        period: state.calendar === 'ec' ? 'ህዳር 2019 E.C.' : 'November 2026',
+        baseRent: u.baseRent,
+        vat: u.vat,
+        total: u.totalRent,
+        method: u.method,
+        txRef: u.txRef,
+        fiscalNo: u.fiscalNo || 'ARCHIVED'
+      });
+    }
+
+    // Historical Verified Receipt Modal
+    function openHistoryReceiptModal(unitId, histIndex) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u || !u.history[histIndex]) return;
+      const h = u.history[histIndex];
+      renderReceiptModalContent({
+        unitId: u.id,
+        tenant: u.name,
+        period: state.calendar === 'ec' ? h.monthEc : h.monthEn,
+        baseRent: h.amount - (h.vat || 0),
+        vat: h.vat || 0,
+        total: h.amount,
+        method: h.method,
+        txRef: h.txRef || 'VERIFIED',
+        fiscalNo: h.fiscalNo || 'ARCHIVED'
+      });
+    }
+
+    function renderReceiptModalContent(data) {
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+
+          <div class="relative overflow-hidden rounded-2xl bg-[#060A13] border border-emerald-500/35 p-4 space-y-3">
+            <!-- Official Header -->
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">My Plaza • Ayat, Addis Ababa</p>
+                <h3 class="text-sm font-extrabold text-white mt-0.5">Official Digital Payment Receipt</h3>
+              </div>
+              <span class="rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 text-[10px] font-extrabold text-emerald-400">
+                VERIFIED ✓
+              </span>
+            </div>
+
+            <div class="space-y-2 text-xs tabular-nums">
+              <div class="flex justify-between"><span class="text-slate-400">Tenant & Unit</span><span class="font-bold text-white">${esc(data.tenant)} (${esc(data.unitId)})</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Billing Period</span><span class="font-bold text-white">${esc(data.period)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Base Rent</span><span class="font-semibold text-slate-200">${fmtETB(data.baseRent)} ETB</span></div>
+              ${data.vat > 0 ? `<div class="flex justify-between"><span class="text-slate-400">15% Commercial VAT</span><span class="font-semibold text-slate-200">${fmtETB(data.vat)} ETB</span></div>` : ''}
+              <div class="pt-2 border-t border-white/[0.08] flex justify-between text-sm">
+                <span class="font-bold text-white">Total Paid</span>
+                <span class="font-extrabold text-emerald-400">${fmtETB(data.total)} ETB</span>
+              </div>
+              <div class="pt-2 border-t border-white/[0.06] space-y-1.5">
+                <div class="flex justify-between"><span class="text-slate-400">Channel & Ref</span><span class="font-mono text-slate-200">${esc(data.method)} • ${esc(data.txRef)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Linked MoR / Receipt #</span><span class="font-mono font-bold text-cyan-300">${esc(data.fiscalNo)}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyTextSafe('${esc(data.fiscalNo)} | ${esc(data.txRef)} | ${fmtETB(data.total)} ETB', 'Receipt Summary')" class="rounded-xl bg-cyan-500/15 border border-cyan-500/35 py-3 text-xs font-bold text-cyan-300">Copy Ref for Accountant</button>
+            <button type="button" onclick="closeModal()" class="rounded-xl bg-white/[0.07] py-3 text-xs font-bold text-slate-200">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // Tenant Lease Contract Summary Modal
+    function openLeaseContractModal(unitId) {
+      const u = state.units.find(x => x.id === unitId);
+      if (!u) return;
+
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Digital Lease Agreement</span>
+            <h3 class="text-base font-extrabold text-white mt-0.5">${esc(u.name)} — ${esc(u.id)}</h3>
+          </div>
+          <div class="rounded-2xl bg-[#060A13] border border-white/[0.08] p-3.5 space-y-2 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="text-slate-400">Property</span><span class="font-bold text-white">My Plaza, Ayat</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Zone</span><span class="font-bold text-cyan-300">${u.zone === 'commercial' ? 'Commercial (15% VAT)' : 'Residential Apartment'}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Lease Start</span><span class="font-semibold text-slate-200">${esc(u.leaseStartEn)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Lease Expiry</span><span class="font-semibold text-slate-200">${esc(state.calendar === 'ec' ? u.leaseEndEc : u.leaseEndEn)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Security Deposit</span><span class="font-bold text-emerald-400">${fmtETB(u.baseRent)} ETB (Locked)</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Payment Rule</span><span class="font-semibold text-slate-200">Bank / Telebirr Only</span></div>
+          </div>
+          <button type="button" onclick="closeModal()" class="w-full rounded-xl bg-white/[0.08] py-3 text-xs font-bold text-white">Close Contract</button>
+        </div>
+      `);
+    }
+
+    // Anti-Leakage Repair Verification Modal (Locked until After-Repair Photo attached)
+    function openVerifyRepairModal(repairId) {
+      const r = state.repairs.find(x => x.id === repairId);
+      if (!r) return;
+      verifyAfterPhotoAttached = false;
+
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+
+          <div>
+            <span class="inline-flex items-center rounded-lg bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+              PHOTO-VERIFIED ACCOUNTABILITY
+            </span>
+            <h3 class="text-base font-extrabold text-white mt-1.5">Close Ticket ${esc(r.id)}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">${esc(r.location)} — ${esc(r.title)}</p>
+          </div>
+
+          <!-- Exact Repair Cost Input -->
+          <div class="space-y-1">
+            <label for="final-repair-cost" class="text-[11px] font-semibold text-slate-300">Final Verified Repair Cost (ETB)</label>
+            <input
+              id="final-repair-cost"
+              type="number"
+              min="0"
+              step="100"
+              value="${r.cost || 3500}"
+              class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3.5 py-2.5 text-xs font-bold tabular-nums text-white focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+
+          <!-- Rule Notice -->
+          <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-[11px] text-amber-200/90 leading-relaxed">
+            <strong>Anti-Leakage Guard:</strong> Tickets cannot be closed until an <strong>After-Repair Photo</strong> is attached, protecting the owner from unverified maintenance expenses.
+          </div>
+
+          <!-- Mandatory After-Repair Photo Slot -->
+          <div id="verify-photo-slot">
+            <button
+              type="button"
+              onclick="attachAfterRepairPhoto()"
+              class="w-full rounded-2xl border-2 border-dashed border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/15 active:scale-[0.98] transition py-5 px-4 flex flex-col items-center justify-center gap-2 text-center"
+            >
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              </span>
+              <span class="text-xs font-extrabold text-cyan-200">Attach After-Repair Photo</span>
+              <span class="text-[10px] text-slate-400">Required to unlock Confirm & Close button</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="closeModal()" class="col-span-1 rounded-xl bg-white/[0.07] py-3 text-xs font-bold text-slate-300">Cancel</button>
+            <button
+              id="btn-confirm-close-repair"
+              type="button"
+              disabled
+              onclick="confirmCloseRepair('${r.id}')"
+              class="col-span-2 flex items-center justify-center gap-1.5 rounded-xl bg-slate-800/90 text-slate-500 border border-white/[0.08] py-3 text-xs font-extrabold cursor-not-allowed transition"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Confirm & Close (Locked)</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function attachAfterRepairPhoto() {
+      verifyAfterPhotoAttached = true;
+      document.getElementById('verify-photo-slot').innerHTML = `
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-3 space-y-2 animate-fadeIn">
+          ${renderPhotoVisual('general', true)}
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-emerald-300">After-Repair Photo Verified ✓</span>
+            <span class="font-mono text-[10px] text-slate-400">GPS • Ayat</span>
+          </div>
+        </div>
+      `;
+
+      const btn = document.getElementById('btn-confirm-close-repair');
+      btn.disabled = false;
+      btn.className = 'col-span-2 flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 py-3 text-xs font-extrabold shadow-lg shadow-emerald-500/20 transition cursor-pointer';
+      btn.innerHTML = `
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Confirm & Close Ticket</span>
+      `;
+    }
+
+    function confirmCloseRepair(repairId) {
+      if (!verifyAfterPhotoAttached) return;
+      const r = state.repairs.find(x => x.id === repairId);
+      if (!r) return;
+      const finalCost = Math.max(0, Number(document.getElementById('final-repair-cost')?.value) || r.cost);
+      r.cost = finalCost;
+      if (r.technician === 'Unassigned' || r.technician === 'Awaiting Assignment') {
+        r.technician = 'Tekle Maintenance';
+      }
+      r.status = 'completed';
+      r.hasAfterPhoto = true;
+      closeModal();
+      renderApp();
+      showToast(`${r.id} closed (${fmtETB(finalCost)} ETB). Tenant view updated to Fixed & Verified!`, 'success');
+    }
+
+    // Manager "+ Log Fault" Modal
+    function openManagerReportFaultModal() {
+      newManagerFaultPhotoAttached = false;
+      const locations = ['Main Elevator', 'Basement Generator Room', 'G-01 | Foodland Cafe', '102 | Lotu Beauty & Spa', 'Apt 604 | Dr. Samuel K.', 'Floor 5 Hallway'];
+      openModal(`
+        <form onsubmit="submitManagerFault(event)" class="p-5 space-y-3.5">
+          <div class="mx-auto h-1 w-10 rounded-full bg-slate-700"></div>
+          <h3 class="text-base font-extrabold text-white">Log Building Fault</h3>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-slate-300">Location / Unit</label>
+            <select id="mgr-fault-loc" class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+              ${locations.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-slate-300">Fault Description</label>
+            <input id="mgr-fault-title" required type="text" placeholder="e.g., Hallway breaker switch replacement" class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="text-[11px] font-semibold text-slate-300">Technician</label>
+              <input id="mgr-fault-tech" required type="text" placeholder="e.g., Dawit Electric" class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-semibold text-slate-300">Est. Cost (ETB)</label>
+              <input id="mgr-fault-cost" required type="number" min="0" step="100" placeholder="4500" class="w-full rounded-xl bg-[#060A13] border border-white/[0.12] px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div id="mgr-fault-photo-box">
+            <button type="button" onclick="attachManagerFaultPhoto()" class="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-cyan-500/45 bg-cyan-500/10 py-3 text-xs font-bold text-cyan-300">
+              Attach Problem Photo (1-Tap Demo)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="col-span-1 rounded-xl bg-white/[0.07] py-3 text-xs font-bold text-slate-300">Cancel</button>
+            <button type="submit" class="col-span-2 rounded-xl bg-cyan-500 py-3 text-xs font-extrabold text-slate-950">Log Fault</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function attachManagerFaultPhoto() {
+      newManagerFaultPhotoAttached = true;
+      document.getElementById('mgr-fault-photo-box').innerHTML = `
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2.5 text-xs font-bold text-emerald-300">Problem Photo Attached ✓</div>
+      `;
+    }
+
+    function submitManagerFault(e) {
+      e.preventDefault();
+      const loc = document.getElementById('mgr-fault-loc').value;
+      const title = document.getElementById('mgr-fault-title').value.trim();
+      const tech = document.getElementById('mgr-fault-tech').value.trim();
+      const cost = Math.max(0, Number(document.getElementById('mgr-fault-cost').value) || 0);
+      if (!title) return;
+
+      const matchedUnit = loc.startsWith('G-01') ? 'G-01' : loc.startsWith('Apt 604') ? 'Apt 604' : 'BUILDING';
+      const nextNum = 105 + Math.max(0, state.repairs.length - 4);
+      state.repairs.unshift({
+        id: `REP-${nextNum}`,
+        unitId: matchedUnit,
+        location: loc,
+        locationAm: loc,
+        category: 'Power/Generator',
+        title,
+        titleAm: title,
+        technician: tech,
+        cost,
+        status: 'assigned',
+        dateEn: 'Just now',
+        dateEc: 'አሁን',
+        photoType: 'power',
+        hasBeforePhoto: true,
+        hasAfterPhoto: false
+      });
+
+      closeModal();
+      renderApp();
+      showToast(`Fault REP-${nextNum} logged (${fmtETB(cost)} ETB).`, 'success');
+    }
+
+    /* =========================================================================
+       MASTER RENDER ENGINE
+    ========================================================================= */
+    function renderApp(preserveSearchFocus = false) {
+      updateChrome();
+      const container = document.getElementById('main-content');
+
+      let selectionStart = null;
+      if (preserveSearchFocus) {
+        const activeInput = document.querySelector('#main-content input[type="text"]');
+        if (activeInput) selectionStart = activeInput.selectionStart;
+      }
+
+      if (state.role === 'owner') {
+        if (state.ownerTab === 'overview') container.innerHTML = renderOwnerOverview();
+        else if (state.ownerTab === 'units') container.innerHTML = renderOwnerUnits();
+        else if (state.ownerTab === 'receipts') container.innerHTML = renderOwnerReceipts();
+        else container.innerHTML = renderOwnerRepairs();
+      } else {
+        if (state.tenantTab === 'home') container.innerHTML = renderTenantHome();
+        else if (state.tenantTab === 'pay') container.innerHTML = renderTenantPay();
+        else container.innerHTML = renderTenantSupport();
+      }
+
+      if (preserveSearchFocus && state.role === 'owner' && state.ownerTab === 'units') {
+        const input = document.querySelector('#main-content input[type="text"]');
+        if (input) {
+          input.focus();
+          if (selectionStart !== null) input.setSelectionRange(selectionStart, selectionStart);
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
